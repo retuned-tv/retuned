@@ -26,7 +26,7 @@ else
 export function findScreen(initial = ''): Screen {
     const el = h('div', 'screen findx');
     const left = h('div', 'fd-left'), right = h('div', 'fd-right');
-    const title = h('div', 'fd-title', 'FIND SOMETHING');
+    const title = h('div', 'fd-title', 'Find & request');
     const tabs = h('div', 'fd-tabs');
     const box = h('div', 'fd-box'), kb = h('div', 'fd-kb');
     const qr = h('div', 'fd-qr');

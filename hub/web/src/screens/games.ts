@@ -1,5 +1,5 @@
 import { h, Screen, nav } from '../core';
-import { HUB, ROOM, viaProxy, gamesName, gamesMark } from '../api';
+import { HUB, ROOM, viaProxy, gamesName } from '../api';
 import { startIntent, LaunchSpec } from '../bridge';
 import { toast } from '../ui/toast';
 import { wakeCountdown } from '../ui/wakecountdown';
@@ -82,7 +82,7 @@ export function gamesScreen(): Screen {
     vid.playsInline = true;
     el.append(bgA, bgB, vid, h('div', 'nfx-scrim-l'), h('div', 'nfx-scrim-b'));
     const brand = h('div', 'nfx-brand');
-    brand.append(h('span', undefined, gamesMark()[0]), h('span', 'nfx-brand-b', gamesMark()[1]));
+    brand.append(h('span', undefined, gamesName()));
     const status = h('div', 'nfx-status');
     const hero = h('div', 'nfx-hero');
     const tag = h('div', 'nfx-tag'), title = h('div', 'nfx-title'), meta = h('div', 'nfx-meta'), desc = h('div', 'nfx-desc');
