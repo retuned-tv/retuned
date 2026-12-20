@@ -11,10 +11,13 @@ services:
       DATA_DIR: /app/data
       CONFIG_DIR: /app/config
     volumes:
-      - ./data:/app/data
+      - retuned-data:/app/data   # named volume, so the hub (non-root) can write to it
       - ./config:/app/config:ro
       # Optional add-ons - uncomment what you use:
       # - /path/to/games:/media-games:ro          # Games: folder holding library.json
       # - "/path/to/Coming Soon:/media-soon"      # Coming soon: trailer stand-ins for Plex
     ports:
       - "4600:4600"
+
+volumes:
+  retuned-data:
