@@ -63,8 +63,8 @@
 .home .hero-text, .home .hero-cue, .home .collage-wall { display: none; }
 
 /* Sidebar navigation, always docked */
-.home .menu.dock { transform: none; width: 320px; padding: 142px 0 0 44px; background: none; transition: none; }
-.home .menu.dock.open { background: linear-gradient(90deg, rgba(6,6,11,.92) 80%, rgba(6,6,11,0)); }
+.home .menu.dock { transform: translateX(-400px); width: 400px; padding: 142px 0 0 44px; background: linear-gradient(90deg, rgba(6,6,11,.96) 78%, rgba(6,6,11,0)); transition: transform 240ms var(--ease); }
+.home .menu.dock.open { transform: none; }
 .home .menu.dock .menu-item { display: flex; align-items: center; gap: 18px; width: 290px; font: 400 33px Inter, sans-serif; color: #c9c6c2; padding: 14px 22px; margin-bottom: 10px; border: 0; border-radius: 12px; }
 .home .menu.dock .menu-item.sub { font-size: 26px; padding: 6px 22px 6px 76px; margin-top: -8px; }
 .home .menu.dock .menu-item.sub::before { display: none; }
@@ -74,11 +74,11 @@
 
 /* Rails */
 .home .rows-clip { top: 120px; height: 862px; }
-.home .rail-head { left: 380px; right: 52px; }
+.home .rail-head { left: 96px; right: 60px; }
 .home .rail-num, .home .rail-title { font: 700 32px Inter, sans-serif; color: #fff; text-shadow: none; letter-spacing: 0; text-transform: none; }
 .home .rail-line { display: none; }
 .home .rail-hint { margin-left: auto; font-size: 20px; }
-.home .rail-clip { left: 364px; }
+.home .rail-clip { left: 80px; }
 .home .rail-more { color: #fff; }
 .home .card { border-radius: 15px; }
 .home .card::after { border-radius: 15px; }
@@ -103,3 +103,5 @@
 .g-title { font: 700 66px/1.02 Inter, sans-serif; text-transform: none; letter-spacing: 0; }
 .g-cell { background: #1a1a27; border-radius: 6px; }
 .g-ch { color: #fff; }
+
+.home .brand-menu { font: 400 24px Inter, sans-serif; color: var(--muted); }

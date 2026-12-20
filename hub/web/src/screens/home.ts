@@ -81,12 +81,12 @@ interface Row {
     cardH: number;
     visible: number;
 }
-const ROWS_TOP = 120, HEAD_H = 54, ROW_GAP = 22, X0 = 380, GAP = 28;
+const ROWS_TOP = 120, HEAD_H = 54, ROW_GAP = 22, X0 = 96, GAP = 28;
 const SIZES: Record<string, [
     number,
     number,
     number
-]> = { continue: [275, 142, 5], recent: [275, 142, 5], live: [352, 142, 4], cameras: [352, 142, 4], home: [224, 120, 6], apps: [224, 126, 6], radio: [275, 142, 5], music: [224, 224, 6], trending: [275, 142, 5] };
+]> = { continue: [320, 142, 5], recent: [320, 142, 5], live: [416, 142, 4], cameras: [416, 142, 4], home: [272, 120, 6], apps: [272, 140, 6], radio: [320, 142, 5], music: [272, 272, 6], trending: [320, 142, 5] };
 const ago = (iso: string) => { const d = Math.floor((Date.now() - Date.parse(iso)) / 86400e3); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago'; };
 const playable = (c: Card) => c.type === 'movie' || c.type === 'episode';
 const HA_ICONS: Record<string, string> = { ceiling: '◉', lamp: '◐', film: '▶', sun: '☀', temp: '°', heat: '♨', cool: '❄', fan: '✻', car: 'T' };
@@ -121,7 +121,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     const cue = h('div', 'hero-cue');
     const header = h('div', 'header');
     const brand = h('div', 'brand');
-    brand.append(brandEl('brand-logo', boot.profile), h('span', 'brand-room', boot.profile.name));
+    brand.append(brandEl('brand-logo', boot.profile), h('span', 'brand-room', boot.profile.name), h('span', 'brand-menu', '← Menu'));
     const right = h('div', 'header-right');
     const weather = h('span', 'header-weather');
     const clock = h('span', 'header-clock');
@@ -229,7 +229,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
         });
         // The first rail is the big one, like the website's home screen
         if (rows[0] && rows[0].cardH < 240) {
-            rows[0].cardW = 275;
+            rows[0].cardW = 320;
             rows[0].cardH = 305;
             rows[0].visible = 5;
         }
