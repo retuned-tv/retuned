@@ -59,7 +59,7 @@ q('.rail').innerHTML=labels.slice(0,8).map((t,i)=>'<button class=shot onclick="s
 let cur=0,frame=0,playing=!reduced.matches
 function slide(n){q('.rail').scrollBy({left:n*(q('.shot').offsetWidth+20),behavior:reduced.matches?'instant':'smooth'})}
 function show(i){cur=(i+panels.length)%panels.length;d.innerHTML=pic(cur)+'<div class=flex><button class=ctrl onclick="show(cur-1)" aria-label="Previous">←</button><b>'+labels[cur]+'</b><button class=ctrl onclick="show(cur+1)" aria-label="Next">→</button><a target=_blank href="'+src(cur)+'">Full size</a><button class=ctrl onclick="d.close()" aria-label="Close">×</button></div>';if(!d.open)d.showModal();d.querySelector('button').focus()}
-q('nav').onclick=e=>q('nav').classList.toggle('open',e.target.id==='menu'&&!q('nav').classList.contains('open'))
+q('nav').onclick=e=>{q('nav').classList.toggle('open',e.target.id==='menu'&&!q('nav').classList.contains('open'))}
 function play(){q('#pause').textContent=playing?'Ⅱ':'▷';q('#pause').ariaLabel=playing?'Pause slideshow':'Play slideshow'}
 play();q('#pause').onclick=()=>{playing=!playing;play()};reduced.onchange=()=>{playing=!reduced.matches;play()}
 setInterval(()=>{if(playing&&!d.open&&!document.hidden){frame=(frame+1)%3;all('.scene img').forEach((a,i)=>a.classList.toggle('on',i===frame))}},6500)
