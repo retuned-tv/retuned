@@ -206,6 +206,22 @@ export interface Profile {
     brandWord?: string;
     gamesName?: string;
 }
+// The default brand shows the [re]tuned. wordmark; a custom brand name (profiles.json "brand") shows as text.
+export const brandEl = (cls: string, p?: Profile): HTMLElement => {
+    const n = brandName(p);
+    const el = document.createElement(cls.startsWith('splash') || cls.startsWith('menu') ? 'div' : 'span');
+    el.className = cls;
+    if (n === 'RETUNED') {
+        const i = document.createElement('img');
+        i.src = 'wordmark.svg';
+        i.alt = '[re]tuned.';
+        el.classList.add('wordmark');
+        el.appendChild(i);
+    }
+    else
+        el.textContent = n;
+    return el;
+};
 export const brandPrefix = () => localStorage.getItem('lfx.brandWord') || '';
 export const brandName = (p?: Profile) => {
     const b = (p && p.brand) || localStorage.getItem('lfx.brand') || 'RETUNED';

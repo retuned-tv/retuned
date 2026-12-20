@@ -1,0 +1,51 @@
+/* [re]tuned neon theme - matches the website (design-spec.md): signal pink, violet selection,
+   white corner-bracket focus with a pink glow, the wordmark in place of the text brand. */
+:root {
+  --ink: #080810; --panel: #0E0E18; --panel-2: #151522; --line: rgba(199, 199, 213, .22);
+  --parch: #FFFFFF; --text: #FFFFFF; --muted: #C7C7D5;
+  --accent: #FF2389; --accent-2: #EF1479; --violet: #6123C7;
+  --green: #61FF90; --red: #FF2389;
+  --glow: drop-shadow(0 0 3px #FF2389) drop-shadow(0 0 6px #FF2389);
+}
+#stage, .screen {
+  background:
+    radial-gradient(1100px 620px at 88% -12%, rgba(102, 38, 217, .22), transparent 62%),
+    radial-gradient(900px 520px at -8% 112%, rgba(255, 35, 137, .10), transparent 60%),
+    var(--ink);
+}
+
+/* Brand: wordmark image, room in pink brackets */
+.wordmark { display: inline-flex; align-items: center; letter-spacing: 0 !important; padding-left: 0 !important; }
+.wordmark img { display: block; height: 100%; width: auto; }
+.brand { align-items: center; }
+.brand-logo.wordmark { height: 40px; }
+.menu-logo.wordmark { height: 46px; }
+.splash-logo.wordmark { height: 150px; }
+.splash.landed .splash-logo.wordmark { text-shadow: none; filter: drop-shadow(0 0 18px rgba(255, 35, 137, .55)) drop-shadow(0 0 50px rgba(255, 35, 137, .25)); }
+.brand-room { color: #fff; font-weight: 600; }
+.brand-room::before { content: '[ '; color: var(--accent); font-weight: 700; }
+.brand-room::after { content: ' ]'; color: var(--accent); font-weight: 700; }
+.brand-menu { color: var(--muted); }
+
+/* Focus: white corner brackets 9px outside the card, 5px lines, 36px arms, pink glow */
+.card.focused { overflow: visible; box-shadow: 0 18px 50px rgba(255, 35, 137, .22); }
+.card.focused::after, .card.focused::before {
+  content: ''; position: absolute; left: -9px; right: -9px; top: -9px; bottom: auto; inset: -9px -9px auto -9px;
+  height: 36px; border: 5px solid #fff; border-bottom: 0; border-radius: 9px; background: none;
+  -webkit-mask: linear-gradient(90deg, #000 36px, transparent 36px calc(100% - 36px), #000 calc(100% - 36px));
+  mask: linear-gradient(90deg, #000 36px, transparent 36px calc(100% - 36px), #000 calc(100% - 36px));
+  filter: var(--glow); pointer-events: none; z-index: 4; transition: none;
+}
+.card.focused::before { top: auto; bottom: -9px; inset: auto -9px -9px -9px; transform: scaleY(-1); }
+
+/* Other focusables: pink edge + glow; guide cells go violet like the website */
+.btn.focused, .pill.focused, .set-row.focused { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px rgba(255, 35, 137, .45); }
+.g-cell.focused, .g-day.focused, .g-cell.past.focused { background: var(--violet); border-color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 35, 137, .8); }
+.menu-item.focused { color: #fff; border-left-color: var(--accent); background: linear-gradient(90deg, rgba(97, 35, 199, .55), transparent); }
+
+/* Remembered card in an inactive rail: a quiet pink edge, not a white box */
+.card.selected:not(.focused)::after { border-color: rgba(255, 35, 137, .45); border-width: 2px; }
+/* Signal-pink accents with a soft neon glow */
+.card-bar > * { background: var(--accent) !important; box-shadow: 0 0 8px rgba(255, 35, 137, .8); }
+.rail-num, .hero-eyebrow, .g-eyebrow { text-shadow: 0 0 14px rgba(255, 35, 137, .55); }
+.header-clock { text-shadow: 0 0 22px rgba(102, 38, 217, .55); }

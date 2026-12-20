@@ -1,5 +1,5 @@
 import { h, Screen, nav, fmtTime, holdIdle } from '../core';
-import { direct, perf, type Camera } from '../api';
+import { direct, perf, brandEl, type Camera } from '../api';
 import { playMse, prepVideo, type Player } from '../ui/video';
 import { cameraFullscreen } from './player';
 const COLS = 3;
@@ -7,7 +7,7 @@ export function cameraWallScreen(cams: Camera[]): Screen {
     const el = h('div', 'screen camwall');
     const header = h('div', 'header');
     const brand = h('div', 'brand');
-    brand.append(h('span', 'brand-logo', 'RETUNED'), h('span', 'brand-room', 'Cameras'));
+    brand.append(brandEl('brand-logo'), h('span', 'brand-room', 'Cameras'));
     const right = h('div', 'header-right');
     const clock = h('span', 'header-clock');
     right.append(clock);

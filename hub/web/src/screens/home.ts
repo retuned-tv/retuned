@@ -5,7 +5,7 @@ import { radioScreen } from './radio';
 import { musicScreen, playlistArt } from './music';
 import { appleMusicScreen } from './applemusic';
 import { h, Screen, KeyInfo, Key, nav, fmtTime, fmtMins } from '../core';
-import { Bootstrap, Card, Guide, Programme, Channel, Camera, App, Station, MusicPlaylist, sized, px, api, offline, brandName, brandPrefix, gamesName } from '../api';
+import { Bootstrap, Card, Guide, Programme, Channel, Camera, App, Station, MusicPlaylist, sized, px, api, offline, brandName, brandEl, brandPrefix, gamesName } from '../api';
 import { createHero, HeroData, preload } from './hero';
 import { detailsScreen } from './details';
 import { guideScreen } from './guide';
@@ -114,7 +114,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     const cue = h('div', 'hero-cue');
     const header = h('div', 'header');
     const brand = h('div', 'brand');
-    brand.append(h('span', 'brand-logo', brandName(boot.profile)), h('span', 'brand-room', boot.profile.name), h('span', 'brand-menu', '← Menu'));
+    brand.append(brandEl('brand-logo', boot.profile), h('span', 'brand-room', boot.profile.name), h('span', 'brand-menu', '← Menu'));
     const right = h('div', 'header-right');
     const weather = h('span', 'header-weather');
     const clock = h('span', 'header-clock');
@@ -598,7 +598,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             }
         }
         menu.innerHTML = '';
-        menu.appendChild(h('div', 'menu-logo', brandName(b.profile)));
+        menu.appendChild(brandEl('menu-logo', b.profile));
         menuItems.forEach((m, i) => menu.appendChild(h('div', 'menu-item' + (m.sub ? ' sub' : '') + (i === menuI ? ' focused' : ''), m.label)));
         paintMenu();
     }

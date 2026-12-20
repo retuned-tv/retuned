@@ -5,11 +5,13 @@ import '@fontsource/barlow-condensed/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import './styles.css';
 import './applemusic.css';
+import './neon.css';
 import { h, nav, stage, setIdle, idlePause, idleResume } from './core';
 import { podPlayer } from './screens/podplayer';
-import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, brandName } from './api';
+import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, brandName, brandEl } from './api';
 import { remoteMusicSearch, remoteMusicPlay } from './screens/applemusic';
 import { openCatchup } from './bridge';
 import { fmtTime } from './core';
@@ -70,7 +72,7 @@ function playSting(splash: HTMLElement, force = false): Promise<void> {
     if (document.querySelector('.splash'))
         return;
     const splash = h('div', 'splash splash-wake');
-    splash.append(h('div', 'splash-glow'), h('div', 'splash-logo', brandName()));
+    splash.append(h('div', 'splash-glow'), brandEl('splash-logo'));
     stage.appendChild(splash);
     playSting(splash, true).then(() => { splash.classList.add('out'); setTimeout(() => splash.remove(), 700); });
 };
@@ -116,7 +118,7 @@ function podcastHandoff(ev: any, fromShell = false) {
 catch { } };
 async function boot() {
     const splash = h('div', 'splash');
-    const logo = h('div', 'splash-logo', brandName());
+    const logo = brandEl('splash-logo');
     splash.append(h('div', 'splash-glow'), logo);
     stage.appendChild(splash);
     const sting = playSting(splash);
