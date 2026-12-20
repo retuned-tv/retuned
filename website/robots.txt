@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /retuned/studio.html
+Sitemap: https://retuned-tv.github.io/retuned/sitemap.xml
