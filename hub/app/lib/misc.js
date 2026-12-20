@@ -103,5 +103,5 @@ module.exports = function createMisc(cfg) {
   }
   every("weather", 5 * 6e4, refreshWeather);
   every("status", 6e4, refreshStatus);
-  return { weather: () => weather, status: () => status };
+  return { weather: () => weather, status: () => cfg.kumaUrl ? status : null };
 };

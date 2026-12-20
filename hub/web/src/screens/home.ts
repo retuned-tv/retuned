@@ -509,7 +509,10 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
         const up = b.status?.up != null ? `${b.status.up} services up` : '';
         const txt = s === 'green' ? 'Stack: all ' + up : s === 'amber' ? 'Stack: ' + (b.status?.down || []).slice(0, 2).join(', ') + ' down' : s === 'red' ? 'Stack problem: ' + (b.status?.down || []).slice(0, 2).join(', ') : 'Stack status unknown';
         if (!b.profile.guest)
-            stLeft.append(dot, h('span', undefined, txt + '  ·  ' + camText() + (offline ? '  ·  Offline, showing last data' : '')));
+            if (b.status)
+                stLeft.append(dot, h('span', undefined, txt + '  ·  ' + camText() + (offline ? '  ·  Offline, showing last data' : '')));
+            else
+                stLeft.append(h('span', undefined, camText() + (offline ? '  ·  Offline, showing last data' : '')));
         const w = b.weather;
         weather.innerHTML = '';
         if (w) {
