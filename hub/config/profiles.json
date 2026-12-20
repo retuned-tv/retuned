@@ -10,16 +10,16 @@
       },
       "rows": [
         {
-          "id": "live",
-          "title": "Live now"
-        },
-        {
           "id": "continue",
           "title": "Continue"
         },
         {
           "id": "recent",
           "title": "Just arrived"
+        },
+        {
+          "id": "live",
+          "title": "Live now"
         },
         {
           "id": "cameras",
@@ -106,16 +106,16 @@
       },
       "rows": [
         {
-          "id": "live",
-          "title": "Live now"
-        },
-        {
           "id": "continue",
           "title": "Continue"
         },
         {
           "id": "recent",
           "title": "Just arrived"
+        },
+        {
+          "id": "live",
+          "title": "Live now"
         },
         {
           "id": "apps",

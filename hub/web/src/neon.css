@@ -49,3 +49,57 @@
 .card-bar > * { background: var(--accent) !important; box-shadow: 0 0 8px rgba(255, 35, 137, .8); }
 .rail-num, .hero-eyebrow, .g-eyebrow { text-shadow: 0 0 14px rgba(255, 35, 137, .55); }
 .header-clock { text-shadow: 0 0 22px rgba(102, 38, 217, .55); }
+
+/* ---------- Home layout: matches the website (studio.html ?home) ---------- */
+.home .header { left: 48px; right: 60px; top: 40px; height: 50px; }
+.home .brand { gap: 26px; }
+.home .brand-room { font: 700 32px Inter, sans-serif; }
+.home .header-clock { font: 700 46px/1 Inter, sans-serif; text-shadow: none; }
+.home .header-sep { display: none; }
+
+/* Backdrop of the focused title, full bleed behind a left-to-right shade (website theme views) */
+.home .hero-art { left: 0; width: 1920px; height: 1080px; background-position: center; }
+.home .scrim.normal, .home .scrim.bright { background: linear-gradient(90deg, rgba(6,6,11,.93) 0%, rgba(6,6,11,.80) 30%, rgba(6,6,11,.38) 100%), linear-gradient(180deg, rgba(6,6,11,0) 60%, rgba(6,6,11,.85) 100%); }
+.home .hero-text, .home .hero-cue, .home .collage-wall { display: none; }
+
+/* Sidebar navigation, always docked */
+.home .menu.dock { transform: none; width: 320px; padding: 142px 0 0 44px; background: none; transition: none; }
+.home .menu.dock.open { background: linear-gradient(90deg, rgba(6,6,11,.92) 80%, rgba(6,6,11,0)); }
+.home .menu.dock .menu-item { display: flex; align-items: center; gap: 18px; width: 290px; font: 400 33px Inter, sans-serif; color: #c9c6c2; padding: 14px 22px; margin-bottom: 10px; border: 0; border-radius: 12px; }
+.home .menu.dock .menu-item.sub { font-size: 26px; padding: 6px 22px 6px 76px; margin-top: -8px; }
+.home .menu.dock .menu-item.sub::before { display: none; }
+.home .menu-icon svg { width: 36px; height: 36px; display: block; }
+.home .menu.dock .menu-item.current { background: #5620bc; color: #fff; }
+.home .menu.dock .menu-item.focused { background: var(--violet); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 16px rgba(255, 35, 137, .9); }
+
+/* Rails */
+.home .rows-clip { top: 120px; height: 862px; }
+.home .rail-head { left: 380px; right: 52px; }
+.home .rail-num, .home .rail-title { font: 700 32px Inter, sans-serif; color: #fff; text-shadow: none; letter-spacing: 0; text-transform: none; }
+.home .rail-line { display: none; }
+.home .rail-hint { margin-left: auto; font-size: 20px; }
+.home .rail-clip { left: 364px; }
+.home .rail-more { color: #fff; }
+.home .card { border-radius: 15px; }
+.home .card::after { border-radius: 15px; }
+.home .card-shade { background: linear-gradient(180deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.8) 100%); }
+.home .card-title { left: 16px; right: 16px; top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; font: 700 33px/1.08 Inter, sans-serif; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 8px #000; -webkit-line-clamp: 3; }
+.home .card-sub, .home .card-sub2 { text-align: center; left: 12px; right: 12px; font-size: 18px; opacity: 0; transition: opacity 150ms; }
+.home .card.focused .card-sub, .home .card.focused .card-sub2 { opacity: 1; }
+.home .rail:first-child .card-title { font-size: 43px; }
+.home .q-badge { transform: scale(.8); transform-origin: top right; }
+.home .card-bar { left: 0; right: 0; bottom: 0; height: 5px; border-radius: 0; background: rgba(255,255,255,.18); }
+
+/* Status footer bar */
+.home .status { left: 48px; right: 48px; top: auto; bottom: 20px; height: 62px; padding: 0 35px; border: 0; border-radius: 15px; background: #222230; font-size: 26px; color: #fff; }
+.home .st-left .dot { background: #61ff90; box-shadow: 0 0 10px #61ff90; }
+.home .menu.dock .menu-item.collapsed { display: none; }
+.home .card-title { font-size: 28px; -webkit-line-clamp: 2; }
+.home .rail:first-child .card-title { font-size: 40px; -webkit-line-clamp: 3; }
+.home .rows-clip { height: 818px; }
+
+/* TV guide (website ?guide) */
+.g-eyebrow { font: 26px monospace; letter-spacing: 3px; }
+.g-title { font: 700 66px/1.02 Inter, sans-serif; text-transform: none; letter-spacing: 0; }
+.g-cell { background: #1a1a27; border-radius: 6px; }
+.g-ch { color: #fff; }

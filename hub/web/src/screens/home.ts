@@ -81,12 +81,12 @@ interface Row {
     cardH: number;
     visible: number;
 }
-const ROWS_TOP = 446, HEAD_H = 54, ROW_GAP = 18, X0 = 96, GAP = 24;
+const ROWS_TOP = 120, HEAD_H = 54, ROW_GAP = 22, X0 = 380, GAP = 28;
 const SIZES: Record<string, [
     number,
     number,
     number
-]> = { continue: [384, 190, 4], recent: [384, 190, 4], live: [384, 190, 4], cameras: [298, 168, 5], home: [260, 120, 6], apps: [256, 144, 6], radio: [298, 168, 5], music: [232, 232, 6], trending: [384, 216, 4] };
+]> = { continue: [275, 142, 5], recent: [275, 142, 5], live: [352, 142, 4], cameras: [352, 142, 4], home: [224, 120, 6], apps: [224, 126, 6], radio: [275, 142, 5], music: [224, 224, 6], trending: [275, 142, 5] };
 const ago = (iso: string) => { const d = Math.floor((Date.now() - Date.parse(iso)) / 86400e3); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d + ' days ago'; };
 const playable = (c: Card) => c.type === 'movie' || c.type === 'episode';
 const HA_ICONS: Record<string, string> = { ceiling: '◉', lamp: '◐', film: '▶', sun: '☀', temp: '°', heat: '♨', cool: '❄', fan: '✻', car: 'T' };
@@ -105,6 +105,13 @@ function glowArt(c: string): string {
     }
     return u;
 }
+const NAV_PATHS: Record<string, string> = {
+    Home: 'M3 11 12 3 21 11V21H15V14H9V21H3Z', View: 'M2 5H22V19H2ZM9 22H15', 'Live TV': 'M3 7H15V18H3ZM15 11 22 7V18L15 14Z',
+    Games: 'M2 17Q3 6 6 6H18Q21 6 22 17Q22 22 16 16H8Q2 22 2 17ZM6 11H10M8 9V13M15 12H16M18 10H19', Find: 'M16 16 22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10',
+    Settings: 'M3 3H21V10H3ZM3 14H21V21H3ZM6 6H8M6 17H8', Music: 'M9 18V5L21 3V16M9 18A3 3 0 1 1 3 18A3 3 0 1 1 9 18ZM21 16A3 3 0 1 1 15 16A3 3 0 1 1 21 16',
+    Cameras: 'M3 7H15V18H3ZM15 11 22 7V18L15 14Z', Weather: 'M7 18H17A4 4 0 0 0 17 10A6 6 0 0 0 5.5 11.5A3.3 3.3 0 0 0 7 18Z', Recordings: 'M5 3 21 12 5 21Z',
+};
+const navIcon = (k: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${NAV_PATHS[k] || 'M3 5H21V19H3ZM3 9H21M7 5V9M17 5V9'}"/></svg>`;
 export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     update(b: Bootstrap, g: Guide | null): void;
 } {
@@ -114,7 +121,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     const cue = h('div', 'hero-cue');
     const header = h('div', 'header');
     const brand = h('div', 'brand');
-    brand.append(brandEl('brand-logo', boot.profile), h('span', 'brand-room', boot.profile.name), h('span', 'brand-menu', '← Menu'));
+    brand.append(brandEl('brand-logo', boot.profile), h('span', 'brand-room', boot.profile.name));
     const right = h('div', 'header-right');
     const weather = h('span', 'header-weather');
     const clock = h('span', 'header-clock');
@@ -126,7 +133,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     const status = h('div', 'status');
     const stLeft = h('div', 'st-left'), stMid = h('div', 'st-mid'), stRight = h('div', 'st-right');
     status.append(stLeft, stMid, stRight);
-    const menu = h('div', 'menu');
+    const menu = h('div', 'menu dock');
     el.append(heroRoot, cue, header, rowsClip, status, menu);
     const hero = createHero(heroRoot, cue);
     let b = boot, g = guide, rows: Row[] = [], r = 0;
@@ -220,6 +227,12 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             if (row.items.length > 0)
                 rows.push(row);
         });
+        // The first rail is the big one, like the website's home screen
+        if (rows[0] && rows[0].cardH < 240) {
+            rows[0].cardW = 275;
+            rows[0].cardH = 305;
+            rows[0].visible = 5;
+        }
     }
     function itemEl(row: Row, it: Item): HTMLElement {
         const e = h('div', 'card k-' + it.kind);
@@ -357,7 +370,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             const rail = h('div', 'rail' + (row.id === 'cameras' || row.id === 'home' ? ' discreet' : ''));
             rail.style.transform = `translateY(${y}px)`;
             const head = h('div', 'rail-head');
-            head.append(h('span', 'rail-num', String(ri + 1).padStart(2, '0')), h('span', 'rail-title', row.title.toUpperCase()), h('span', 'rail-line'), h('span', 'rail-hint', row.hint));
+            head.append(h('span', 'rail-num', String(ri + 1).padStart(2, '0')), h('span', 'rail-title', row.title), h('span', 'rail-line'), h('span', 'rail-hint', row.hint));
             const clip = h('div', 'rail-clip');
             const track = h('div', 'rail-track');
             clip.appendChild(track);
@@ -512,7 +525,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             if (b.status)
                 stLeft.append(dot, h('span', undefined, txt + '  ·  ' + camText() + (offline ? '  ·  Offline, showing last data' : '')));
             else
-                stLeft.append(h('span', undefined, camText() + (offline ? '  ·  Offline, showing last data' : '')));
+                stLeft.append(h('span', 'dot ' + (offline ? 'amber' : 'green')), h('span', undefined, (offline ? 'Offline, showing last data  ·  ' : 'Hub online  ·  ') + camText()));
         const w = b.weather;
         weather.innerHTML = '';
         if (w) {
@@ -528,6 +541,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
     const clockT = window.setInterval(tickClock, 15e3);
     function buildMenu() {
         menuItems.length = 0;
+        menuItems.push({ label: 'Home', run: () => closeMenu() });
         menuItems.push({ label: brandPrefix() + 'Music', run: () => { closeMenu(); nav.push(appleMusicScreen(b.profile.guest ? 'home' : 'podcasts')); } });
         menuItems.push({ label: 'Find', run: () => { closeMenu(); nav.push(findScreen()); } });
         menuItems.push({ label: gamesName(), run: () => { closeMenu(); nav.push(gamesScreen()); } });
@@ -563,11 +577,11 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
         }
         {
             const i = menuItems.findIndex((m) => m.label === brandPrefix() + 'View' && !m.sub);
-            if (i > 0) {
+            if (i > 1) {
                 let n = 1;
                 while (menuItems[i + n]?.sub)
                     n++;
-                menuItems.unshift(...menuItems.splice(i, n));
+                menuItems.splice(1, 0, ...menuItems.splice(i, n));
             }
         }
         if (b.profile.menuOrder?.length) {
@@ -581,7 +595,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
                     n++;
                 lead.push(...menuItems.splice(i, n));
             }
-            menuItems.unshift(...lead);
+            menuItems.splice(1, 0, ...lead);
         }
         if (b.profile.menuAfterHome?.length) {
             let at = 1;
@@ -598,19 +612,29 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             }
         }
         menu.innerHTML = '';
-        menu.appendChild(brandEl('menu-logo', b.profile));
-        menuItems.forEach((m, i) => menu.appendChild(h('div', 'menu-item' + (m.sub ? ' sub' : '') + (i === menuI ? ' focused' : ''), m.label)));
+        menuItems.forEach((m, i) => {
+            const e = h('div', 'menu-item' + (m.sub ? ' sub' : '') + (i === menuI ? ' focused' : ''));
+            const name = m.label === brandPrefix() + 'View' ? 'TV Guide' : m.label === 'Find' ? 'Search' : m.label;
+            if (!m.sub) {
+                const ic = h('span', 'menu-icon');
+                ic.innerHTML = navIcon(m.label === brandPrefix() + 'View' ? 'View' : m.label === brandPrefix() + 'Music' ? 'Music' : m.label === gamesName() ? 'Games' : m.label);
+                e.appendChild(ic);
+            }
+            e.appendChild(h('span', 'menu-label', name));
+            menu.appendChild(e);
+        });
         paintMenu();
     }
     function openMenu() { menuOpen = true; menuI = 0; buildMenu(); menu.classList.add('open'); paint(); }
-    function closeMenu() { menuOpen = false; menu.classList.remove('open'); paint(); }
+    queueMicrotask(() => buildMenu());
+    function closeMenu() { menuOpen = false; menu.classList.remove('open'); paintMenu(); paint(); }
     const parentOf = (i: number) => {
         while (i > 0 && menuItems[i]?.sub)
             i--;
         return i;
     };
     const menuVisible = (i: number) => !menuItems[i]?.sub || parentOf(i) === parentOf(menuI);
-    function paintMenu() { Array.from(menu.querySelectorAll('.menu-item')).forEach((e, i) => { e.classList.toggle('focused', i === menuI); e.classList.toggle('collapsed', !menuVisible(i)); }); }
+    function paintMenu() { Array.from(menu.querySelectorAll('.menu-item')).forEach((e, i) => { e.classList.toggle('focused', menuOpen && i === menuI); e.classList.toggle('current', !menuOpen && i === 0); menu.classList.toggle('open', menuOpen); e.classList.toggle('collapsed', !menuVisible(i)); }); }
     function menuStep(d: number) {
         let n = menuI + d;
         while (n >= 0 && n < menuItems.length && menuItems[n].sub && parentOf(n) !== parentOf(menuI))

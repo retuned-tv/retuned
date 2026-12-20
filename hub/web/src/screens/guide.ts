@@ -1,5 +1,5 @@
 import { h, Screen, nav, fmtTime, holdIdle } from '../core';
-import { api, Guide, Programme, reminderId, remindersList, reminderAdd, reminderRemove, ROOM, brandPrefix } from '../api';
+import { api, Guide, Programme, reminderId, remindersList, reminderAdd, reminderRemove, ROOM } from '../api';
 import { playHls, Player } from '../ui/video';
 import { liveFullscreen } from './player';
 import { toast } from '../ui/toast';
@@ -23,7 +23,7 @@ export function guideScreen(g: Guide, opts: {
     const info = h('div', 'g-info');
     const iTitle = h('div', 'g-title'), iMeta = h('div', 'g-meta'), iDesc = h('div', 'g-desc'), iBar = h('div', 'g-bar'), iFill = h('div', 'g-fill'), iHint = h('div', 'g-hint');
     iBar.appendChild(iFill);
-    info.append(h('div', 'g-eyebrow', brandPrefix().toUpperCase() + 'VIEW'), iTitle, iMeta, iBar, iDesc, iHint);
+    info.append(h('div', 'g-eyebrow', 'ON NOW  /  TV GUIDE'), iTitle, iMeta, iBar, iDesc, iHint);
     const pv = h('div', 'g-preview');
     const pvImg = h('img', 'g-pv-img') as HTMLImageElement;
     let pvVideo = h('video', 'g-pv-video') as HTMLVideoElement;
