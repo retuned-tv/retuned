@@ -111,7 +111,7 @@ HDHR_URL=http://192.168.1.30:5004 docker compose up -d --build</code></pre>
 <pre><code>UNVR_URL=https://192.168.1.40        # UniFi Protect console
 UNVR_API_KEY=&lt;Protect API key&gt;
 GO2RTC_URL=http://192.168.1.10:1984  # live video for the TV</code></pre>
-<ol><li>Run <a href="https://github.com/AlexxIT/go2rtc">go2rtc</a> next to the hub and add each camera's RTSP stream (Protect → camera → Settings → Advanced → RTSP).</li>
+<ol><li>Run <a href="https://github.com/AlexxIT/go2rtc">go2rtc</a> next to the hub and add each camera's RTSP stream (Protect → camera → Settings → Advanced → RTSP). In go2rtc's config, allow the TV app to connect with <code>api: {origin: "*"}</code> - without it the camera pop-ups stay black.</li>
 <li>List the cameras in <code>hub/config/cameras.json</code>: <code>id</code>, <code>name</code>, the camera's name in Protect (<code>protectName</code>), its go2rtc stream (<code>go2rtcSrc</code>) and <code>"isDoorbell": true</code> for the doorbell.</li>
 <li>Add a <code>cameras</code> row to a profile. Test it with <code>ALLOW_TEST_EVENTS=true</code> and <code>curl -X POST http://localhost:4600/api/test/event -d '{"type":"doorbell"}'</code>.</li></ol>
 <p>Using Ring instead? See the Ring add-on below.</p></section>
