@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=type.css>
+<style>
+body{font-size:32px;overflow:hidden}main{height:1080px;width:1920px;position:relative;overflow:hidden}
+img{object-fit:cover;width:100%;height:100%}
+header{position:absolute;inset:42px 74px auto;display:flex;justify-content:space-between;align-items:center;z-index:2;font-weight:bold}
+small{font:26px monospace;letter-spacing:3px;color:var(--a)}
+h1,h2,h3,p{margin:0;font-weight:normal}h1{font:bold 110px Inter;letter-spacing:3px}h2{font:bold 74px/1 Inter}h3{font:bold 40px Inter}p{color:#d0ccc5;margin-top:14px}
+aside{position:absolute;left:70px;top:157px;display:grid;gap:31px;font-size:28px;color:#c9c6c2}aside div{display:flex;align-items:center;gap:18px}
+svg{width:36px;height:36px;vertical-align:middle}
+.lead{position:absolute;top:0;left:240px;right:0;height:535px;background-size:cover;background-position:center 40%}
+.copy{position:absolute;top:148px;left:320px}
+.shelf{position:absolute;left:320px;right:75px;top:414px}
+.row{display:flex;gap:24px;margin:11px 0 19px}
+.card{position:relative;flex:1;height:122px;border-radius:5px;background-size:cover;background-position:center;display:flex;align-items:end;padding:12px 18px;font:700 39px/1 Inter;letter-spacing:1px;text-shadow:0 2px 6px black}
+footer{position:absolute;bottom:19px;left:320px;font-size:25px}
+article{padding:152px 90px 0}
+.grid{display:grid;gap:10px;grid-template-columns:300px repeat(4,1fr);font-size:30px;margin-top:50px;position:relative}
+.grid div,.tile{background:#21201e;padding:24px;border-radius:5px}
+.grid div:nth-child(5n+1){background:#131313;color:var(--a)}
+.grid div:nth-child(-n+5){background:none;color:#c3bfb7}
+.pip{position:absolute;bottom:74px;right:78px;background:#080810;padding:20px;width:558px}
+.pip img{height:285px;margin-bottom:12px}
+.room{background:url(art/room.webp) center/cover;position:absolute;inset:0;filter:brightness(.68)}
+.tv{position:absolute;left:20.9%;top:11.2%;width:57.9%;height:49.1%;background:#080810}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:15px;width:2100px;transform:translate(-90px,-70px) rotate(-6deg)}
+.wall .card{height:432px;justify-content:center;padding:35px 0;font-size:54px}
+.node{border:2px solid #53493c;border-radius:12px;padding:46px 30px;text-align:center;width:395px;background:#151412}
+.node svg{width:95px;height:95px;color:var(--a);display:block;margin:0 auto 32px}
+
+main{background:linear-gradient(115deg,#10101a,#06060c 50%,#101023)}aside{top:142px;left:44px;gap:26px;width:290px}aside div{font-size:33px}
+.shelf{top:126px;left:380px;right:52px}.row{margin:19px 0 27px;gap:28px}.shelf .row:nth-of-type(1) .card{height:305px;font-size:43px}
+.card{height:142px;border-radius:15px;justify-content:center;text-align:center;font:700 33px/1.08 Inter;text-transform:uppercase;text-shadow:0 2px 8px #000;letter-spacing:2px;padding:18px}
+footer{bottom:20px;left:48px;right:48px;background:#222230;padding:14px 35px;border-radius:15px;font-size:29px}
+.grid div,.tile,.node{background:#1a1a27;border-color:#595967}.grid div:nth-child(5n+1){background:#151520;color:white}.grid .ring,.tile.ring{background:#6123c7}.pip{background:#090912;border-radius:16px}
+.wall .card{font-size:40px}.tv{left:35.4%;top:8%;width:59.4%;height:63%}.room{filter:brightness(.85)}
+
+.bellActions{display:flex;gap:14px;margin-top:20px}
+.bellActions button{background:#30303c;color:white;font:700 30px Inter;border:0;padding:15px;border-radius:12px;flex:1}
+.bellActions button:first-child{background:#ed1378}
+.stock{height:100%;background:#252525;filter:grayscale(1);padding:0 68px;box-shadow:inset 0 0 140px #0003}
+.stock nav{display:flex;gap:70px;align-items:center;height:102px;font-size:37px;color:#ddd}
+.stock nav b{color:white;border-bottom:5px solid;padding:8px 0}
+.stock nav span{margin-left:auto}
+.advert{background:linear-gradient(90deg,#151515 10%,#151515df 33%,#14141410 85%),url(art/4.webp) center 51%/cover;border-radius:18px;height:432px;padding:47px 55px}
+.advert strong{font-size:112px;letter-spacing:-5px}
+.advert p{margin:0 0 38px;font-size:42px;color:#eee}
+.advert b{background:white;color:#202020;padding:16px 39px;border-radius:45px}
+.stock h4{font-size:38px;margin:24px 0 15px}
+.ads,.apps{display:flex;gap:22px}
+.ads div{flex:1;position:relative;border-radius:14px;overflow:hidden}
+.ads img{height:178px;display:block;opacity:.75}
+.ads span{position:absolute;inset:auto 0 0;padding:54px 18px 14px;background:linear-gradient(transparent,#000e);font-weight:700;font-size:34px}
+.ads i{position:absolute;top:12px;left:14px;background:#111c;border-radius:6px;padding:3px 12px;font:26px Inter}
+.apps b{flex:1;background:#555;border-radius:14px;padding:34px 0;text-align:center;font-size:36px}
+.apps b:nth-child(even){background:#444}
+</style><main></main>
+<script>
+const names=['The Last Range','Orbital Dawn','Glass Harbor','Ember Falls','The North Run','Horizon Outpost','Front Door','Space Expedition','Neon Racer','Pixel Quest','Rocket Rush','The Night Stage','Silver Creek','Whisper Hollow','Heart Lake','Neon Horizon']
+const paths=['M3 11 12 3 21 11V21H15V14H9V21H3Z','M3 5H21V19H3ZM3 9H21M7 5V9M17 5V9','M2 5H22V19H2ZM9 22H15','M3 7H15V18H3ZM15 11 22 7V18L15 14Z','M2 17Q3 6 6 6H18Q21 6 22 17Q22 22 16 16H8Q2 22 2 17ZM6 11H10M8 9V13M15 12H16M18 10H19','M16 16 22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10','M3 3H21V10H3ZM3 14H21V21H3ZM6 6H8M6 17H8','M12 2V5M2 12H5M19 12H22M8 18Q1 7 12 7Q23 7 16 18ZM9 21H15','M10 13V5Q12 0 14 5V13A5 5 0 1 1 10 13Z','M5 3 21 12 5 21Z']
+let ico=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="${paths[i]}"/></svg>`
+let img=i=>'url(art/'+i+'.webp)',shade='linear-gradient(transparent 25%,#000e),'
+let card=(i,focus=false,t=names[i],bar=false)=>`<div class="card ${focus?'ring':''}" style="background-image:${shade+img(i)}">${t}${bar?'<b style="position:absolute;bottom:0;height:5px;left:0;background:var(--a);width:'+(25+i*10)+'%"></b>':''}</div>`
+let head=(s='Lounge',time='20:42')=>`<header><span><em>[</em> ${s} <em>]</em></span><span>${time}</span></header>`
+
+function home(i=0,s='Lounge'){
+return (i>10?"<div style='position:absolute;inset:0;background:linear-gradient(90deg,#06060bec,#06060b44),"+img(i)+" center/cover'></div>":"")+head(s)+'<aside>'+['Home','TV Guide','Live TV','Films','Series','Games','Search','Settings'].map((a,n)=>'<div style="padding:16px 22px;border-radius:12px;'+(n?'':'background:#5620bc')+'">'+ico([0,2,3,1,2,4,5,6][n])+a+'</div>').join('')+'</aside><div class=shelf>'+['Continue','Just arrived','Live tonight'].map((a,n)=>'<b>0'+(n+1)+' '+a+'</b><div class=row>'+[[i,...[0,1,2,3,4].filter(x=>x!==i)].slice(0,5),[15,12,13,7,5],[11,4,15,1]][n].map((v,k)=>card(v,!n&&!k,n===2?['The Night Stage','Alpine Live','City Tonight','Orbit Watch'][k]:names[v],!n)).join('')+'</div>').join('')+'</div><footer><span style="color:#61ff90">●</span>　Systems online · Cameras quiet</footer>'}
+let room=(s,dim=false)=>`<div class=room style="opacity:${dim?.48:1}"></div><div class=tv>${s}</div>`
+let guide=head()+`<article><h2>Live TV guide</h2><br><small>ON NOW　 /　 CHANNEL 01</small><h3>Horizon Outpost</h3><p>A crew loses contact beyond the last relay.</p><img style="position:absolute;right:92px;top:115px;width:550px;height:308px" src="art/5.webp"><div class=grid>${'Tonight|20:30|21:00|21:30|22:00|01　Orbit|Horizon Outpost|Tidal Pools|Deep Water|After Dark|02　Summit|Ridge Walk|Snowline|First Ascent|Camp Life|03　Drive|Motor Club|Trackside|Pit Lane|Road Tests|04　Field|Wild Pines|Trail Notes|In Bloom|Night Birds|05　Local|City News|Weather|The Round|Late Report'.split('|').map((a,i)=>'<div '+(i===6?'class=ring':'')+'>'+a+'</div>').join('')}<i style="position:absolute;left:450px;top:63px;height:18px;border-left:3px solid #ff2389"></i></div></article>`
+let bell=`<img src=art/orbital-dawn.webp><div class="pip"><div class=ring><img src=art/6.webp></div><br><small>FRONT DOOR　 /　 LIVE</small><h3>Someone’s at the door</h3><div class="bellActions"><button>View live</button><button>Dismiss</button></div></div>`
+let smart=room(`<div style="padding:60px;background:linear-gradient(90deg,#000,transparent),${img(1)} center/cover;height:100%"><small>SMART HOME　 /　 SCENES</small><h2 style="margin-top:86px">Cinema mode</h2>Starting Orbital Dawn · Dimming lights<div class=row style="margin-top:32px">${['Lights|80% → 15%','Heating|20.5 °C','Scene|Cinema'].map((a,i)=>'<div class="tile '+(i?'':'ring')+'" style="flex:1"><em>'+ico(i+7)+'</em><p>'+a.replace('|','<br><b>')+'</b></p></div>').join('')}</div></div>`,true)
+let games=head()+`<article><h2>Games</h2><p>Streaming from your home server</p><div style="position:absolute;right:130px;top:180px"><em>${ico(4).replace('<svg','<svg style="width:115px;height:85px"')}</em>　Gamepad connected</div><div class=row style="margin-top:78px">${['Neon Racer','Pixel Quest','Rocket Rush'].map((a,n)=>'<div class="'+(n?'':'ring')+'" style="flex:1;background:#151522;text-align:center"><img style="height:440px" src=art/'+(n+8)+'.webp><h2 style="font-size:53px;padding:28px">'+a+'</h2></div>').join('')}</div><br><em>▶︎　Play Neon Racer</em></article>`
+function find(ready){return head('Den',ready?'21:06':'20:42')+`<article><h2>Find & request</h2><div style="width:880px;margin:68px 0;padding:28px;border-bottom:3px solid var(--a)">${ico(5)}　Space Expedition</div><div style="display:flex;gap:55px;align-items:center"><img class=poster style="width:745px;height:420px" src=art/7.webp><div><small>FILM　 /　 1 H 48 MIN</small><h2>Space Expedition</h2><p>A lone pilot follows a lost signal.</p><br><em>✓　Requested at 20:42</em></div></div></article>${ready?'<div class="pip ring" style="bottom:auto;top:155px;padding:35px"><small>SPACE EXPEDITION</small><h3>Ready to watch</h3><p><em>▶︎　Play now</em>　　 Later</p></div>':''}`}
+let mosaic='<div class=wall>'+Array.from({length:24},(_,n)=>card([0,1,2,3,4,5,7,15][(n*3+Math.floor(n/6))%8])).join('')+'</div>'
+let arch=`<article style="display:flex;align-items:center;justify-content:center;height:100%;padding:0;gap:42px"><div class=node>${ico(2)}<h3>TV box</h3><p>Home screen</p></div><em style="font-size:105px">⇄</em><div class="node ring">${ico(6)}<h3>Hub</h3><p>Docker</p></div><em style="font-size:105px">⇄</em><div class=node style="width:515px;text-align:left"><h3>Your services</h3>${['Media server','Home Assistant','Cameras','TV tuner'].map((a,n)=>'<p style="display:flex;align-items:center;gap:24px;border-top:1px solid #444;padding-top:22px;margin-top:22px">'+ico([1,0,3,2][n]).replace('<svg','<svg style="width:48px;height:48px;margin:0"')+a+'</p>').join('')}</div></article>`
+let trio='<article><h2>Seasonal themes</h2><div class=row style="margin-top:175px">'+['Christmas','Halloween','Valentine’s'].map((a,i)=>'<div style="flex:1"><img style="height:315px" src="screens/theme'+i+'.webp"><p><em>0'+(i+1)+'</em>　'+a+'</p></div>').join('')+'</div></article>'
+let scenes={home:home(),guide,bell,smart,games,find:find(true),requested:find(false),trio,mosaic,arch,theme0:home(12),theme1:home(13),theme2:home(14),den:home(0,'Den')}
+
+for(let i=0;i<3;i++)scenes['room'+i]=room('<img style="object-fit:fill" src=screens/'+['home','guide','games'][i]+'.webp>')
+scenes.og='<div style="height:630px;width:1200px;background:linear-gradient(90deg,#080810 5%,transparent 88%),'+img(1)+' center/cover;padding:75px"><img src=wordmark.svg style="width:270px;height:auto"><h2 style="font-size:78px;margin:60px 0 35px">Your home<br>entertainment hub</h2>Free · Open source · Self-hosted</div>'
+scenes.stock=`<div class="stock"><nav><b>Home</b> Discover　 Live TV　 Apps　 Library <span>20:42</span></nav><div class="advert"><strong>Sponsored</strong><p>Winter escapes from £299</p><b>See offers</b></div><h4>Promoted picks</h4><div class="ads">${['Film pass','Weekend deals','Watch live','Games trial','Premium TV'].map((t,i)=>'<div><img src="art/'+[7,12,11,8,2][i]+'.webp"><i>Ad</i><span>'+t+'</span></div>').join('')}</div><h4>Your apps</h4><div class="apps">${['Films','TV guide','Music','Photos','Games','Store','Settings'].map(t=>'<b>'+t+'</b>').join('')}</div></div>`
+document.querySelector('main').innerHTML=scenes[location.search.slice(1)]
+</script>

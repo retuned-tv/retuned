@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>[re]tuned. | Your home entertainment hub</title><link rel=icon href=icon.svg><link rel=stylesheet href=type.css>
+<style>
+body{background:#07070e;font:16px/1.5 Inter;color:white;--line:3px;--arm:19px;--gap:5px}
+nav,section,footer{width:min(91%,1344px);margin:auto}nav,.flex,footer,.buttons{display:flex;align-items:center;gap:24px}nav{height:80px}nav a:first-child,footer img,.flex h2{margin-right:auto}nav img,footer img{width:142px;display:block}
+a,button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}a:hover{color:#ff68ac}button,a.btn{font-weight:700}
+.btn,.ctrl{display:inline-block;border:1px solid #646472;border-radius:10px;padding:12px 19px;font-size:15px;background:#161622}.hot{background:#ef1479;color:white;border-color:#ff52a8;box-shadow:0 0 22px #ee00782b}.hot:hover{color:white;background:#bd005c}
+header{position:relative;max-width:1700px;margin:auto;aspect-ratio:1.95;display:flex;align-items:center;isolation:isolate}
+.scene{position:absolute;inset:0;overflow:hidden;z-index:-1;mask-image:linear-gradient(black 82%,transparent)}
+.scene img{width:100%;position:absolute;top:-2%;opacity:0;transition:opacity .9s}.scene .on{opacity:1}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05050bf5,#06050bc4 22%,transparent 36%)}
+.intro{margin-left:4.5%;width:29%;padding:35px 0;text-shadow:0 2px 9px black}
+h1,h2,h3,p{margin:0}h1 img{width:96%;display:block}h1{line-height:1}
+.tag{font-size:clamp(18px,2vw,34px);letter-spacing:-.04em;margin-top:16px;color:white}.tag:after{content:"";display:block;background:var(--a);height:4px;width:67px;margin:22px 0;box-shadow:0 0 12px #ff238966}
+p{color:#c7c7d5;max-width:60ch}.intro p{max-width:31ch;font-size:clamp(15px,1.24vw,21px)}
+.buttons{flex-wrap:wrap;gap:10px;margin:26px 0 16px;text-shadow:none}small{font-size:13px;color:#cccbd9}.ctrl{padding:8px 15px;font-size:20px;min-width:46px}
+#pause{position:absolute;right:5%;bottom:10%;background:#080810cc}
+section{padding:64px 0;border-bottom:1px solid #282834}h2{font-size:clamp(30px,3vw,50px);letter-spacing:-.045em;line-height:1.12;margin-bottom:32px}
+h2:before,h2:after{color:var(--a);font-weight:bold;content:'[';margin-right:5px}h2:after{content:']';margin:0 0 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{border:1px solid #656576;background:#0e0e18;border-radius:15px;box-shadow:0 0 14px #8476fc1a,inset 0 1px #ffffff1f;padding:20px;text-align:left}
+.before{display:flex;align-items:center;gap:24px}.before a{display:block;width:44%;aspect-ratio:16/9;border-radius:7px;flex-shrink:0}
+h3{font-size:clamp(18px,1.5vw,25px);letter-spacing:-.025em;line-height:1.24;margin:0 0 9px}.features{grid-template-columns:repeat(3,minmax(0,1fr))}
+.feature{font-weight:400;display:flex;flex-direction:column;gap:12px}.feature img{width:100%;aspect-ratio:16/9;display:block;border-radius:8px}.feature:nth-child(7){grid-column:span 2}.feature:nth-child(7) img{aspect-ratio:auto;height:auto;object-fit:cover}
+.feature h3{margin:0}.feature h3:before{content:"[ ";color:var(--a)}.feature h3:after{content:" ]";color:var(--a)}
+.feature p{font-size:15px}.themes{display:flex;gap:10px;margin:auto 0;width:100%}.themes div{width:32%;text-align:center}.themes img{margin-bottom:12px}
+.diagram{width:100%;display:block;aspect-ratio:3.15;object-fit:cover;border-radius:12px}.steps{grid-template-columns:repeat(3,1fr);margin-top:32px;gap:34px}.steps b{color:#ff52aa;margin-right:10px}
+ul{list-style:none;margin:0;padding:0}li{border-bottom:1px solid #30303b;padding:10px 0}li:before{content:'✓';color:var(--a);padding-right:14px}.note{margin-top:26px}
+.flex h2{margin-bottom:0}.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:18px 10px;scrollbar-color:var(--a) #161622;scrollbar-width:thin;margin-top:16px}
+.shot{flex:0 0 44%;scroll-snap-align:center;text-align:left}.shot img{width:100%;display:block;margin-bottom:12px;border-radius:10px;border:1px solid #656576}
+footer{padding:42px 0;flex-wrap:wrap}footer small{width:100%}dialog{color:white;background:#0b0b13;border:1px solid #656576;width:min(96vw,1520px);padding:16px;border-radius:16px}dialog::backdrop{background:#000e}dialog img{max-height:77vh;width:100%;object-fit:contain}dialog .flex{justify-content:center;flex-wrap:wrap;gap:14px}dialog a{text-decoration:underline}summary{cursor:pointer}
+:focus-visible{outline:3px solid #ff50a7;outline-offset:4px}.ring:focus-visible{outline:0}#menu{display:none}
+@media(max-width:1150px){.intro .btn{font-size:14px;padding:9px 11px}.features{grid-template-columns:repeat(2,minmax(0,1fr))}.feature:nth-child(7){grid-column:auto}.before{display:block}.before a{width:100%;margin-bottom:18px}.intro small{font-size:11px}}
+@media(max-width:900px){header{aspect-ratio:auto;display:block;padding-top:62%}.scene{height:64vw}.scene img{width:145%;right:0;top:0}.scene:after{background:linear-gradient(transparent 75%,#07070e)}.intro{padding:0 0 28px;width:91%}.intro h1 img{width:min(70%,350px)}.intro p{max-width:54ch}.tag{font-size:24px}.buttons{margin:20px 0 12px}#pause{top:51vw;bottom:auto}.features,.steps{gap:16px}.shot{flex-basis:78%}nav{gap:14px;font-size:14px}.diagram{aspect-ratio:3.3}}
+@media(max-width:720px){nav{height:66px;position:relative;z-index:5}nav img{width:110px}nav .btn{padding:8px 12px;font-size:14px}#menu{display:block;font-size:24px}nav .link{display:none}nav.open .link{display:block;position:absolute;background:#14141e;width:100%;padding:12px;top:64px}nav.open .link:nth-child(3){top:109px}nav.open .link:nth-child(4){top:154px}
+section{padding:38px 0}.grid{grid-template-columns:1fr}.panel{padding:15px}.before{display:flex;gap:14px}.before a{width:41%;margin:0}.before p{font-size:13px}.steps{gap:25px}.shot{flex-basis:93%}.flex{gap:9px}.ctrl{padding:6px 9px;min-width:37px}.themes{flex-direction:column}.themes div{width:100%}.themes img{margin-bottom:4px}.buttons .btn{flex:auto;text-align:center;padding:12px 8px;font-size:13px}.diagram{aspect-ratio:2.6}footer{gap:15px}footer img{width:110px}.intro small{font-size:12px}h2{font-size:27px;margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.before a img{display:block;width:100%;height:100%;border-radius:7px}.git{font-weight:700}</style></head>
+<body><nav><a href="#"><img alt="[re]tuned." src=wordmark.svg></a><a class=link href=#features>Features</a><a class=link href=#how>How it works</a><a class=link href="#how">Setup guide</a><a href="https://github.com/retuned-tv/retuned" class="btn git">GitHub ↗</a><button id=menu aria-label="Toggle navigation">☰</button></nav>
+<header><div class=scene><img class=on src=screens/room0.webp alt="Living room with a personal TV home screen"><img src=screens/room1.webp alt=""><img src=screens/room2.webp alt=""></div>
+<div class=intro><h1><img src=wordmark.svg alt="[re]tuned."></h1><div class=tag>Your home entertainment hub.</div><p>Press HOME for your films, live TV and smart home. Turn your Android TV box into a TV you control.</p><div class=buttons><a href="https://github.com/retuned-tv/retuned" class="btn hot git">Get it on GitHub ↗</a><a class=btn href="#how">Read the setup guide</a></div><small>Free · Open source (GPL-3.0) · Self-hosted</small></div><button id=pause class=ctrl aria-label="Pause slideshow">Ⅱ</button></header>
+<section><h2>What it replaces</h2><div class=grid><div class="panel before"><a href="screens/stock.webp" target="_blank"><img src="screens/stock.webp" alt="Stock TV home screen dominated by sponsored offers"></a><div><h3>Stock home screen</h3><p>Ads get the best seat in the house.</p></div></div><div class="panel before"><a href="screens/home.webp" target="_blank"><img src=screens/home.webp alt="Personal home screen"></a><div><h3>[re]tuned.</h3><p>Your unfinished film is one press away.</p></div></div></div></section>
+<section id=features><h2>Features</h2><div class="grid features"></div></section>
+<section id=how><h2>How it works</h2><button style="width:100%" onclick="show(9)"><img class=diagram src=screens/arch.webp alt="TV box connects both ways to the Docker hub, which connects to your services"></button>
+<div class="grid steps"><div><h3><b>01</b>Run the hub</h3><p>Start the hub in Docker on your home server. Connect the services you already run.</p></div><div><h3><b>02</b>Sideload the app</h3><p>Install the app on your TV box. Point it at your hub and assign the HOME button.</p></div><div><h3><b>03</b>Make it yours</h3><p>Name the box, choose your rows and set the lights for film night.</p></div></div></section>
+<section><h2>Bring your own</h2><div class=grid><div><h3>Required</h3><ul><li>Android TV or Google TV box</li><li>Home server running Docker</li></ul></div><div><h3>Optional</h3><ul><li>Media server such as Plex</li><li>Home Assistant and cameras</li><li>TV tuner</li><li>Your own media-request stack</li></ul></div></div><p class=note>No content, ROMs or indexers are included.</p></section>
+<section><div class=flex><h2>Screens</h2><button aria-label="Previous screen" class=ctrl onclick="slide(-1)">←</button><button class=ctrl aria-label="Next screen" onclick="slide(1)">→</button></div><div class=rail></div></section>
+<section id=licence><div class=grid><div><h2>Free forever.</h2><p>We give you the tool. You make it yours.</p></div><div><h3>GPL-3.0</h3><p>Change it, share it, but keep it open. Forks must use their own name.</p><br><p>No support desk. It’s a tool, not a service.</p></div></div></section>
+<section><h2>Honourable mentions</h2><p>From the private build, left out of v1. Credits to follow.</p><ul id="honourable-mentions"><!-- Add one li per feature here. --></ul></section>
+<footer><img src=wordmark.svg alt="[re]tuned."><a href="https://github.com/retuned-tv/retuned" class=git>GitHub ↗</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence ↗</a><small>[re]tuned is a name, not a licence. Forks rename.<br>Not affiliated with Google or any streaming service.</small></footer>
+<dialog aria-label="Screen viewer"></dialog>
+<script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],reduced=matchMedia('(prefers-reduced-motion:reduce)'),d=q('dialog')
+const panels=['home','guide','bell','smart','games','find','trio','mosaic','den','arch','requested','theme0','theme1','theme2']
+const labels=['Home screen','Live TV guide','Doorbell','Cinema mode','Games','Find & request','Seasonal themes','Screensaver','Your box, your name','Architecture','Requested','Christmas','Halloween','Valentine’s']
+const titles=['Continue in one press','Live TV with a proper guide','Doorbell over anything','Your smart home on the sofa','Games','Find & request','Seasonal themes','Your box, your name']
+const desc=['Pick up where you stopped, straight from HOME.','Check what’s next while the live preview keeps playing.','See who’s there without losing the scene.','Start a film and let Cinema mode dim the lights.','Pick up a gamepad and stream from your server.','Request a missing film. Get a heads-up when it’s ready.','Give the same screen a different look for Christmas, Halloween or Valentine’s.','Lounge downstairs. Den upstairs. You choose what appears on each screen.']
+let src=i=>'screens/'+panels[i]+'.webp',pic=i=>'<img src="'+src(i)+'" alt="'+labels[i]+'">'
+q('.features').innerHTML=titles.map((t,i)=>'<button class="panel feature" onclick="show('+(i===7?8:i)+')"><h3>'+t+'</h3>'+(i===6?'<div class=themes>'+[11,12,13].map(j=>'<div>'+pic(j)+labels[j]+'</div>').join('')+'</div>':pic(i===7?8:i))+'<p>'+desc[i]+'</p></button>').join('')
+q('.rail').innerHTML=labels.slice(0,8).map((t,i)=>'<button class=shot onclick="show('+i+')">'+pic(i)+'<em>[0'+(i+1)+']</em>　'+t+'</button>').join('')
+let cur=0,frame=0,playing=!reduced.matches
+function slide(n){q('.rail').scrollBy({left:n*(q('.shot').offsetWidth+20),behavior:reduced.matches?'instant':'smooth'})}
+function show(i){cur=(i+panels.length)%panels.length;d.innerHTML=pic(cur)+'<div class=flex><button class=ctrl onclick="show(cur-1)" aria-label="Previous">←</button><b>'+labels[cur]+'</b><button class=ctrl onclick="show(cur+1)" aria-label="Next">→</button><a target=_blank href="'+src(cur)+'">Full size</a><button class=ctrl onclick="d.close()" aria-label="Close">×</button></div>';if(!d.open)d.showModal();d.querySelector('button').focus()}
+q('nav').onclick=e=>q('nav').classList.toggle('open',e.target.id==='menu'&&!q('nav').classList.contains('open'))
+function play(){q('#pause').textContent=playing?'Ⅱ':'▷';q('#pause').ariaLabel=playing?'Pause slideshow':'Play slideshow'}
+play();q('#pause').onclick=()=>{playing=!playing;play()};reduced.onchange=()=>{playing=!reduced.matches;play()}
+setInterval(()=>{if(playing&&!d.open&&!document.hidden){frame=(frame+1)%3;all('.scene img').forEach((a,i)=>a.classList.toggle('on',i===frame))}},6500)
+all('.feature,.shot').forEach(el=>{for(const e of ['mouseenter','focus'])el.addEventListener(e,()=>{all('.ring').forEach(x=>x.classList.remove('ring'));el.classList.add('ring')});for(const e of ['mouseleave','blur'])el.addEventListener(e,()=>el.classList.remove('ring'))})
+document.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;let n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1
+if(d.open){if(q('dialog img'))show(cur+n);return}
+let el=document.activeElement;if(!el.matches('.feature,.shot'))return
+let list=[...el.parentElement.children],idx=list.indexOf(el)
+if(['ArrowUp','ArrowDown'].includes(e.key)){if(el.matches('.shot'))return;n*=getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length}
+if(list[idx+n]){e.preventDefault();list[idx+n].focus()}}
+</script></body></html>

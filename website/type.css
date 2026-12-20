@@ -1,0 +1,9 @@
+@font-face{font-family:Inter;src:url(fonts/inter/Inter_400Regular.ttf)}
+@font-face{font-family:Inter;font-weight:bold;src:url(fonts/inter/Inter_700Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#080810;color:white;font-family:Inter,sans-serif}
+:root{--a:#ff2389;--v:#6626d9}
+em{color:var(--a);font-style:normal}
+.ring{position:relative}
+.ring:before,.ring:after{content:"";position:absolute;inset:calc(-1 * var(--gap,9px));height:var(--arm,36px);background:linear-gradient(white,white) left/var(--line,5px) 100% no-repeat,linear-gradient(white,white) right/var(--line,5px) 100% no-repeat;border-top:var(--line,5px) solid white;mask:linear-gradient(90deg,black var(--arm,36px),transparent 0 calc(100% - var(--arm,36px)),black 0);border-radius:9px;z-index:4;pointer-events:none}
+.ring:after{top:auto;transform:scaleY(-1)}
+.ring{filter:drop-shadow(0 0 3px #ff2389) drop-shadow(0 0 6px #ff2389)}
