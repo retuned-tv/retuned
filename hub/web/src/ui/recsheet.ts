@@ -70,7 +70,7 @@ const norm = (s: string) => String(s || '').toLowerCase().replace(/^(new: |new )
 const seriesLinked = (p: Programme) => marks.series.some((s) => s.channelId === p.channelId && s.title === norm(p.title));
 const viaIplayer = (p: Programme) => marks.items.find((x) => x.k === recKey(p.channelId, p.start))?.via === 'iplayer';
 const seriesViaIplayer = (p: Programme) => marks.series.some((s) => s.via === 'iplayer' && s.channelId === p.channelId && s.title === norm(p.title));
-export const isBbc = (ch: Channel) => /^(bbc|cbbc|cbeebies)\b/i.test(ch.name || '');
+export const isBbc = (_ch: Channel) => false;   // catch-up saving (iPlayer) isn't part of [re]tuned
 export function recordMenu(p: Programme, ch: Channel, after?: () => void) {
     const ended = Date.parse(p.end) <= Date.now(), bbc = isBbc(ch);
     if (ended && !bbc) {

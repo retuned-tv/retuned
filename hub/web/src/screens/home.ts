@@ -448,7 +448,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
         if (it.kind === 'radio')
             return { key: it.key, eyebrow: 'RADIO', title: it.st.name, logo: null, line: it.st.tagline || 'OK Listen live', synopsis: '', art: glowArt(it.st.color || '#E5482D') };
         if (it.kind === 'ha')
-            return { key: it.key + ':' + it.tile.state, eyebrow: 'HOME', title: it.tile.name, logo: null, line: (it.tile.detail || it.tile.state || '').toUpperCase(), synopsis: it.tile.type === 'climate' ? (it.tile.state === 'on' ? 'Daikin is on this - OK to switch it off' : 'OK to switch the Daikin to this') : it.tile.type === 'action' ? (it.tile.icon === 'film' ? 'Dims the living room for a film - OK again to put the lights back' : 'All living-room lights to 100% - presence routines paused for an hour') : it.tile.toggleable ? 'OK Toggle' : '', art: glowArt(it.tile.state === 'on' ? '#F2A93B' : '#3A4150') };
+            return { key: it.key + ':' + it.tile.state, eyebrow: 'HOME', title: it.tile.name, logo: null, line: (it.tile.detail || it.tile.state || '').toUpperCase(), synopsis: it.tile.type === 'climate' ? (it.tile.state === 'on' ? 'The air con is on this - OK to switch it off' : 'OK to switch the air con to this') : it.tile.type === 'action' ? (it.tile.icon === 'film' ? 'Dims the lights for a film - OK again to put them back' : 'Runs this scene') : it.tile.toggleable ? 'OK Toggle' : '', art: glowArt(it.tile.state === 'on' ? '#F2A93B' : '#3A4150') };
         if (it.kind === 'app') {
             const a = it.app;
             if (a.id === 'plex') {
@@ -850,7 +850,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             nav.push(cameraFullscreen(it.cam));
         else if (it.kind === 'ha') {
             if (it.tile.toggleable)
-                api.haToggle(it.tile.entityId).then((r) => toast(it.tile.name, r && r.ok === false ? "Didn't work" : it.tile.type === 'action' ? 'Done' : it.tile.type === 'climate' ? ((r as any)?.off ? 'Daikin off' : 'Daikin on') : 'Switched')).catch(() => toast("Couldn't reach Home Assistant"));
+                api.haToggle(it.tile.entityId).then((r) => toast(it.tile.name, r && r.ok === false ? "Didn't work" : it.tile.type === 'action' ? 'Done' : it.tile.type === 'climate' ? ((r as any)?.off ? 'Air con off' : 'Air con on') : 'Switched')).catch(() => toast("Couldn't reach Home Assistant"));
         }
         else if (it.kind === 'app')
             activateApp(it.app);

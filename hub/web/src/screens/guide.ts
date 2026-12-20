@@ -5,7 +5,7 @@ import { liveFullscreen } from './player';
 import { toast } from '../ui/toast';
 import { switchInput } from '../ui/panels';
 import { openCatchup } from '../bridge';
-import { recordMenu, recState, refreshMarks, onMarks, isBbc } from '../ui/recsheet';
+import { recordMenu, recState, refreshMarks, onMarks } from '../ui/recsheet';
 import { isClassics, classicsSheet, classicsTune, playClassics, ClassicsTuner } from '../ui/classics';
 const BACK_MS = 7 * 864e5;
 const WIN_MIN = 180, GRID_W = 1488, PX = GRID_W / WIN_MIN, ROW_H = 72, STEP = 30 * 60e3;
@@ -187,8 +187,6 @@ export function guideScreen(g: Guide, opts: {
                     ? (p.catchup ? (isPrev ? `OK  Watch on ${p.catchup.label}${p.catchup.exact ? '' : p.catchup.url ? ' (opens the show)' : ' (opens the app)'}   ·   Back  Close` : `OK  Details   ·   OK again  Watch on ${p.catchup.label}`) : catchupLine(p))
                     : (reminders.has(remKey(p)) ? '🔔  Reminder set   ·   OK  Remove reminder' : 'OK  Remind me (pops up on any TV that’s on, 2 min before)');
         const rs = recState(p);
-        if (aired(p) && isBbc(chans[ci]))
-            iHint.textContent += rs ? '   ·   ⬇ Saving to Plex' : '   ·   Hold OK  Save to Plex (iPlayer)';
         if (!aired(p) && chans[ci].live)
             iHint.textContent += rs === 'recording' ? '   ·   ● Recording   ·   Hold OK  Options' : rs ? '   ·   ● Set to record   ·   Hold OK  Options' : '   ·   Hold OK  Record';
         if (dayFocus)
