@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Player - Apple Music</title>
+<style>
+  body{margin:0;font:16px/1.4 system-ui,Segoe UI,sans-serif;background:#0b0d12;color:#e8eaf0;padding:32px}
+  h1{font-size:22px;margin:0 0 4px} .muted{color:#8a90a0;font-size:13px}
+  button{font:inherit;background:#fa2d48;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;margin:6px 6px 6px 0}
+  button.alt{background:#2a2f3c} button:focus{outline:3px solid #fff}
+  #log{white-space:pre-wrap;font:12px/1.4 ui-monospace,Consolas,monospace;background:#12151d;padding:12px;border-radius:8px;margin-top:16px;max-height:220px;overflow:auto}
+  ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  li{background:#151925;border-radius:10px;padding:10px;cursor:pointer} li img{width:100%;border-radius:6px;aspect-ratio:1;object-fit:cover;background:#222}
+  #now{margin-top:12px;font-size:15px}
+</style></head>
+<body>
+<h1>Home Player &middot; Apple Music</h1>
+<div class="muted" id="st">loading&hellip;</div>
+<div>
+  <button id="signin">Sign in to Apple Music</button>
+  <button id="list" class="alt">Load my playlists</button>
+  <button id="pause" class="alt">Play / pause</button>
+  <button id="signout" class="alt">Forget sign-in</button>
+</div>
+<div id="now"></div>
+<ul id="pl"></ul>
+<div id="log"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const L = (...a) => { $('log').textContent += a.join(' ') + '\n'; $('log').scrollTop = 1e9; };
+const HUB = new URLSearchParams(location.search).get('hub') || '';
+const ROOM = new URLSearchParams(location.search).get('room') || '';
+const api = (p, o) => fetch(HUB + p + (ROOM ? (p.includes('?') ? '&' : '?') + 'room=' + encodeURIComponent(ROOM) : ''), o).then((r) => r.json());
+let music;
+
+async function boot() {
+  const s = await api('/api/music/status'); $('st').textContent = 'configured: ' + s.configured + ' | hub sign-in saved: ' + s.signedIn + ' | secure: ' + window.isSecureContext + ' | EME: ' + !!navigator.requestMediaKeySystemAccess;
+  if (!navigator.requestMediaKeySystemAccess) L('NO DRM here: this page needs https (or the [re]tuned app) to play full tracks');
+  if (!s.configured) return L('hub has no MusicKit key');
+  const { token } = await api('/api/music/token');
+  await new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = 'https://js-cdn.music.apple.com/musickit/v3/musickit.js';
+    sc.onload = ok; sc.onerror = () => bad(new Error('musickit.js failed to load')); document.head.appendChild(sc); });
+  if (!window.MusicKit) await new Promise((ok) => document.addEventListener('musickitloaded', ok, { once: true }));
+  music = await MusicKit.configure({ developerToken: token, app: { name: 'Home Player', build: '1.0' } });
+  L('MusicKit', MusicKit.version || '', 'ready; authorized here:', music.isAuthorized);
+
+  if (!music.isAuthorized && s.signedIn) {
+    const u = await api('/api/music/user-token');
+    try { music.musicUserToken = u.token; } catch (e) { L('set token threw:', e.message); }
+    L('injected hub token -> authorized:', music.isAuthorized);
+  }
+  music.addEventListener('playbackStateDidChange', () => L('state', MusicKit.PlaybackStates[music.playbackState]));
+  music.addEventListener('nowPlayingItemDidChange', () => { const i = music.nowPlayingItem; $('now').textContent = i ? 'Now playing: ' + i.title + ' - ' + i.artistName : ''; });
+  music.addEventListener('mediaPlaybackError', (e) => L('PLAYBACK ERROR', JSON.stringify(e && (e.errorCode || e.message || e))));
+}
+
+$('signin').onclick = async () => {
+  try {
+    const ut = await music.authorize();
+    const r = await api('/api/music/user-token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: ut }) });
+    L('signed in; saved to hub:', r.ok, '| storage keys:', Object.keys(localStorage).filter((k) => /music|mk/i.test(k)).join(', '));
+    boot();
+  } catch (e) { L('sign-in failed:', e && e.message || e); }
+};
+$('signout').onclick = async () => { try { await music.unauthorize(); } catch {} await api('/api/music/user-token', { method: 'DELETE' }); L('forgotten'); };
+$('pause').onclick = () => music && (music.isPlaying ? music.pause() : music.play());
+$('list').onclick = async () => {
+  const r = await api('/api/music/playlists');
+  if (!r.ok) return L('playlists failed:', r.status, r.error);
+  $('pl').innerHTML = '';
+  r.playlists.forEach((p) => {
+    const li = document.createElement('li'); li.tabIndex = 0;
+    li.innerHTML = (p.art ? '<img src="' + p.art.replace('{w}', 300).replace('{h}', 300) + '">' : '<img>') + '<div>' + (p.name || p.id) + '</div>';
+    li.onclick = li.onkeydown = async (e) => { if (e.type === 'keydown' && e.key !== 'Enter') return;
+      try { const q = await music.setQueue({ playlist: p.id }); L('queued', p.name, (q && q.items ? q.items.length : '?') + ' tracks'); await music.play(); L('playing'); } catch (err) { L('play failed:', err && (err.message || err.errorCode || err.name) || err); } };
+    $('pl').appendChild(li);
+  });
+  L(r.playlists.length + ' playlists');
+};
+boot().catch((e) => L('boot failed:', e.message));
+</script>
+</body></html>

@@ -1,0 +1,200 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Setup guide | [re]tuned.</title><link rel=icon href=icon.svg><link rel=stylesheet href=type.css>
+<style>
+body{background:#07070e;font:16px/1.6 Inter;color:white;--a:#ff2389}
+a{color:#ff68ac}a:hover{color:white}
+nav.top{width:min(91%,1344px);margin:auto;height:80px;display:flex;align-items:center;gap:24px}nav.top img{width:142px;display:block}nav.top a:first-child{margin-right:auto}nav.top a{color:white;text-decoration:none}
+.btn{display:inline-block;border:1px solid #646472;border-radius:10px;padding:10px 17px;font-size:15px;background:#161622;font-weight:700;color:white;text-decoration:none}
+.quick{position:sticky;top:0;z-index:5;background:#07070ef2;backdrop-filter:blur(8px);border-bottom:1px solid #282834}
+.quick div{width:min(91%,1344px);margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin;scrollbar-color:var(--a) #161622}
+.quick a{flex:none;font-size:14px;color:#c7c7d5;text-decoration:none;border:1px solid #30303b;border-radius:999px;padding:6px 13px;white-space:nowrap}
+.quick a:hover,.quick a.here{color:white;border-color:var(--a);box-shadow:0 0 10px #ff238955}
+.quick b{flex:none;font-size:12px;color:#ff52aa;padding:8px 4px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+main{width:min(91%,980px);margin:auto;padding-bottom:80px}
+header{padding:56px 0 24px}h1{font-size:clamp(34px,4vw,56px);letter-spacing:-.045em;line-height:1.1;margin:0 0 14px}
+h1:before,h2:before{content:'[ ';color:var(--a)}h1:after,h2:after{content:' ]';color:var(--a)}
+section{padding:40px 0 8px;border-bottom:1px solid #282834;scroll-margin-top:60px}
+h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em;line-height:1.15;margin:0 0 18px}h3{font-size:19px;margin:26px 0 8px;letter-spacing:-.02em}
+p,li{color:#c7c7d5}p{max-width:72ch}ol,ul{padding-left:22px}li{margin:6px 0}
+code{font:14px ui-monospace,Consolas,monospace;background:#161622;border:1px solid #2a2a36;border-radius:6px;padding:1px 6px;color:#ffd1e6}
+pre{background:#0e0e18;border:1px solid #3a3a48;border-radius:12px;padding:16px 18px;overflow-x:auto;font:14px/1.55 ui-monospace,Consolas,monospace;color:#e8e8f2}
+pre code{background:none;border:0;padding:0;color:inherit}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.core{background:#1e1430;color:#d7b8ff;border:1px solid #6123c7}.addon{background:#2a1020;color:#ff9cc9;border:1px solid #ef1479}.hm{background:#14202a;color:#9fd8ff;border:1px solid #2f6f9a}
+.note{border-left:3px solid var(--a);background:#120c16;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}td,th{border-bottom:1px solid #30303b;padding:8px 10px;text-align:left;vertical-align:top}th{color:white}td{color:#c7c7d5}
+footer{width:min(91%,980px);margin:auto;padding:40px 0;color:#9a9aab;font-size:13px}
+:focus-visible{outline:3px solid #ff50a7;outline-offset:3px}
+@media(max-width:720px){nav.top{height:64px}nav.top img{width:110px}main{width:92%}}
+</style></head>
+<body>
+<nav class=top><a href="./"><img alt="[re]tuned." src=wordmark.svg></a><a href="./#features">Features</a><a class=btn href="https://github.com/retuned-tv/retuned">GitHub ↗</a></nav>
+<div class=quick><div>
+<b>Start</b><a href="#need">What you need</a><a href="#hub">1 · Run the hub</a><a href="#app">2 · Install the app</a><a href="#home">3 · Make it HOME</a><a href="#config">4 · Configure</a>
+<b>Features</b><a href="#continue">Continue</a><a href="#livetv">Live TV &amp; guide</a><a href="#doorbell">Doorbell</a><a href="#mic">Microphone</a><a href="#smarthome">Smart home</a><a href="#games">Games</a><a href="#find">Find &amp; request</a><a href="#seasonal">Seasonal themes</a><a href="#name">Your box, your name</a>
+<b>Add-ons</b><a href="#addons">Switch on add-ons</a><b>Extra</b><a href="#mentions">Honourable mentions</a><a href="#help">No support desk</a>
+</div></div>
+<main>
+<header><h1>Setup guide</h1><p>From an empty server to a TV that boots into your own home screen. Do the four start steps, then switch on only the features you want - anything you don't set up simply stays hidden.</p></header>
+
+<section id=need><h2>What you need</h2>
+<table><tr><th>Thing</th><th>Why</th></tr>
+<tr><td>An Android TV or Google TV box (4 GB RAM recommended, e.g. a Google TV Streamer or NVIDIA Shield)</td><td>Runs the [re]tuned app</td></tr>
+<tr><td>A home server running Docker (any Linux box, NAS or VM)</td><td>Runs the hub that feeds the TV</td></tr>
+<tr><td>A computer with <a href="https://developer.android.com/tools/releases/platform-tools">adb</a> (Android platform tools)</td><td>Installs the app and gives it its permissions</td></tr>
+<tr><td>Optional: Plex, an HDHomeRun tuner, UniFi Protect cameras, Home Assistant, Radarr/Sonarr, a games server</td><td>Each one switches a feature on</td></tr></table>
+<p>No films, TV, games, ROMs, indexers or download clients are included. You bring your own.</p></section>
+
+<section id=hub><h2>1 · Run the hub</h2>
+<pre><code>git clone https://github.com/retuned-tv/retuned.git
+cd retuned/hub
+cp .env.example .env        # fill in what you use - blank = off
+docker compose up -d --build
+curl http://localhost:4600/api/health</code></pre>
+<p>The hub builds the TV screens into its image and serves them on port <code>4600</code>. Your room layouts live in <code>hub/config/</code> - edits are picked up within about ten seconds, no restart. Set <code>PUBLIC_BASE_URL</code> to the address the TV will use, e.g. <code>http://192.168.1.10:4600</code>.</p></section>
+
+<section id=app><h2>2 · Build and install the app</h2>
+<p>The app is a thin Android shell around the hub's screens, plus the native parts (HOME button, pop-ups over other apps, players). Build it with your hub's address baked in:</p>
+<pre><code>cd retuned/android
+./build-apk.sh http://192.168.1.10:4600 living     # hub address, room name
+adb connect &lt;tv-ip&gt;:5555
+adb install -r app/build/outputs/apk/release/app-release.apk</code></pre>
+<p>Needs Node 20+, JDK 17+ and the Android SDK; <code>./gradlew</code> fetches Gradle itself. On the TV, turn on <em>Developer options → USB / Network debugging</em> first (Settings → System → About → click <em>Android TV OS build</em> seven times). Optionally add <code>-PawayHubUrl=http://&lt;vpn-ip&gt;:4600</code> in <code>build-apk.sh</code> for a box that lives outside your house and reaches the hub over a VPN such as Tailscale.</p></section>
+
+<section id=home><h2>3 · Make it HOME</h2>
+<p>Android TV doesn't let a sideloaded app replace the launcher outright, so [re]tuned catches the HOME button with an accessibility service and gives itself the permissions it needs over adb. One-off, from your computer:</p>
+<pre><code>P=tv.retuned.app
+adb shell settings put secure enabled_accessibility_services $P/.HomeKeyService
+adb shell settings put secure accessibility_enabled 1
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow          # pop-ups over other apps
+adb shell cmd notification allow_listener $P/.QueueWatch    # knows when other apps play (Cinema mode)
+adb shell pm grant $P android.permission.RECORD_AUDIO       # microphone talk-back
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell appops set $P REQUEST_INSTALL_PACKAGES allow      # self-update
+adb shell dpm set-active-admin $P/.SleepAdmin               # lets it put the TV back to sleep
+adb shell settings put secure screensaver_components $P/.RetunedDream   # poster screensaver
+adb shell am start -n $P/.MainActivity</code></pre>
+<div class=note>Never disable the stock Google TV launcher - on some boxes that forces a factory reset. [re]tuned sits on top of it instead. Everything above can be undone by uninstalling the app.</div></section>
+
+<section id=config><h2>4 · Configure your rooms</h2>
+<p><code>hub/config/profiles.json</code> holds one profile per room. The app picks its room from the name you built it with (or Settings → Room profile). Each profile chooses its rows, their order, the apps shown, where focus starts and the screensaver:</p>
+<pre><code>{ "default": "living",
+  "profiles": {
+    "living":  { "name": "Living room", "rows": [{ "id": "continue", "title": "Continue" }, { "id": "recent", "title": "Just arrived" },
+                 { "id": "live", "title": "Live now" }, { "id": "apps", "title": "Apps" }],
+                 "apps": [{ "id": "plex", "type": "app", "label": "Plex", "package": "com.plexapp.android" }],
+                 "screensaver": "posters" },
+    "bedroom": { "name": "Bedroom", "rows": [ ... ], "screensaver": "clock" } } }</code></pre>
+<p>Row ids: <code>continue</code>, <code>recent</code>, <code>live</code>, <code>cameras</code>, <code>home</code>, <code>apps</code>, <code>radio</code>, <code>music</code>, <code>trending</code>, <code>recs-tv</code>, <code>recs-films</code>. A row with nothing to show hides itself.</p></section>
+
+<section id=continue><h2>Continue in one press <span class="tag core">core</span></h2>
+<p>Plex's On Deck becomes the first row; OK plays the next episode straight away in the Plex app, Down opens Play / Details. Just arrived, the hero backdrops and the poster screensaver come from the same connection.</p>
+<pre><code>PLEX_URL=http://192.168.1.20:32400
+PLEX_TOKEN=&lt;your X-Plex-Token&gt;
+PLEX_RECENT_SECTIONS=1,2      # optional: which libraries feed Just arrived</code></pre>
+<p>Find your token via Plex's "Finding an authentication token" support article. Install the Plex app on the box and sign in once.</p></section>
+
+<section id=livetv><h2>Live TV with a proper guide <span class="tag core">core</span></h2>
+<p>A real timeline guide with a live preview: first OK previews in a panel, second OK goes full screen, Back returns home. Recordings and reminders live here too.</p>
+<h3>Tuner and transcoder</h3>
+<pre><code>cd retuned/transcoder
+HDHR_URL=http://192.168.1.30:5004 docker compose up -d --build</code></pre>
+<p>Then in the hub's <code>.env</code>: <code>HDHR_URL=http://192.168.1.30</code> and <code>TRANSCODER_URL=http://192.168.1.10:8888</code>. The transcoder uses an NVIDIA GPU; remove the GPU lines in its compose file to use the CPU. If every tuner is busy the guide tells you which channels are holding them.</p>
+<h3>Guide data for your country (XMLTV)</h3>
+<ol><li>Build an XMLTV file for your channels with <a href="https://github.com/iptv-org/epg">iptv-org/epg</a> (it runs in Docker and refreshes itself), or use any XMLTV file your other TV software already makes.</li>
+<li>Point the hub at it: <code>XMLTV_URL=http://192.168.1.10:3000/guide.xml</code> (a file path or <code>.xml.gz</code> works too).</li>
+<li>In <code>hub/config/channels.json</code> give each channel <code>"source": "xmltv"</code>, the <code>xmltvId</code> used in the file, its number and its HDHomeRun channel:</li></ol>
+<pre><code>[{ "id": "news-one", "name": "News One", "number": 1, "source": "xmltv", "xmltvId": "NewsOne.us", "hdhrChannel": "2.1", "hd": true }]</code></pre>
+<p>In the UK you can skip XMLTV: the shipped <code>channels.json</code> uses Freeview's own guide - set <code>FREEVIEW_NID</code> to your region's network id (and <code>SKY_BOUQUET</code> for Sky channels).</p></section>
+
+<section id=doorbell><h2>Doorbell over anything <span class="tag core">core</span></h2>
+<p>A doorbell press or a person at the door pops a live camera picture over whatever is playing - Plex, Netflix, live TV. Cameras also get their own row and a camera wall.</p>
+<pre><code>UNVR_URL=https://192.168.1.40        # UniFi Protect console
+UNVR_API_KEY=&lt;Protect API key&gt;
+GO2RTC_URL=http://192.168.1.10:1984  # live video for the TV</code></pre>
+<ol><li>Run <a href="https://github.com/AlexxIT/go2rtc">go2rtc</a> next to the hub and add each camera's RTSP stream (Protect → camera → Settings → Advanced → RTSP).</li>
+<li>List the cameras in <code>hub/config/cameras.json</code>: <code>id</code>, <code>name</code>, the camera's name in Protect (<code>protectName</code>), its go2rtc stream (<code>go2rtcSrc</code>) and <code>"isDoorbell": true</code> for the doorbell.</li>
+<li>Add a <code>cameras</code> row to a profile. Test it with <code>ALLOW_TEST_EVENTS=true</code> and <code>curl -X POST http://localhost:4600/api/test/event -d '{"type":"doorbell"}'</code>.</li></ol>
+<p>Using Ring instead? See the Ring add-on below.</p></section>
+
+<section id=mic><h2>Microphone: talk to the door from the sofa <span class="tag core">core</span></h2>
+<p>When the doorbell pops up, hold the remote's microphone / Assistant button and talk - your voice goes out of the doorbell's speaker. TV boxes rarely have a usable microphone of their own, so we used a cheap one:</p>
+<ol><li><b>Buy a USB wireless lavalier (clip-on) mic set</b> - the kind sold for phones and cameras, with a small USB receiver. Ours was a budget two-mic set; any receiver that shows up as a standard USB audio device works.</li>
+<li><b>Plug the receiver into the box.</b> On a Google TV Streamer or Shield use the USB port; on boxes with only one USB-C port use a USB-C hub with power pass-through. The app picks a USB microphone automatically and falls back to the built-in one.</li>
+<li><b>Give the app the microphone</b> (step 3 above): <code>adb shell pm grant tv.retuned.app android.permission.RECORD_AUDIO</code>.</li>
+<li><b>Free the mic button.</b> If the Assistant grabs the button first, turn it off: <code>adb shell pm disable-user --user 0 com.google.android.katniss</code> (undo with <code>pm enable</code>).</li>
+<li><b>Clip the mic somewhere sensible</b> - the sofa arm or coffee table - and keep the transmitter switched on.</li></ol>
+<div class=note>Many cheap receivers drop off USB a few minutes after their mics are switched off, and only come back when re-plugged. If yours does, leave the transmitter on (most charge over USB), or put the receiver on a powered hub you can switch. Talk-back needs a doorbell that supports two-way audio in UniFi Protect.</div>
+<p>Want to go further? The same microphone can feed a voice assistant - send the audio to a Whisper server and let your own agent pick what to play.</p></section>
+
+<section id=smarthome><h2>Your smart home on the sofa <span class="tag core">core</span></h2>
+<p>Home Assistant tiles in a discreet row, and <b>Cinema mode</b>: start a film and the lights dim; pause and they come up a little; stop and they go back to how they were.</p>
+<pre><code>HA_URL=http://192.168.1.50:8123
+HA_TOKEN=&lt;long-lived access token&gt;   # HA → your profile → Security</code></pre>
+<ol><li>Tiles: list them in <code>hub/config/ha-tiles.json</code> (name, icon, entities). OK toggles them.</li>
+<li>Cinema mode: in <code>hub/config/cinema.json</code> set <code>"enabled": true</code>, the <code>lights</code> to dim, <code>dimPct</code>/<code>pausePct</code>, the Plex player's address and any automations to pause during a film. Other apps (Netflix, Disney+ …) count too, through the notification listener granted in step 3.</li></ol></section>
+
+<section id=games><h2>Games <span class="tag core">core</span></h2>
+<p>A Netflix-style games section that streams games from your own server with Moonlight - pick up a gamepad, press OK, play.</p>
+<ol><li>Set up the games server in <code>retuned/games</code> (Wolf / Games on Whales with RetroArch, on a Linux box with an NVIDIA GPU) - see its README. <b>No ROMs or BIOS files are included.</b></li>
+<li>Describe your library in a <code>library.json</code> and mount its folder into the hub (<code>/media-games</code> in <code>docker-compose.yml</code>).</li>
+<li>In <code>.env</code>: <code>GAMES_SERVER_HOST</code> and <code>GAMES_LIBRARY</code>. Install Moonlight on the box and pair it with the server once.</li>
+<li>Optional Windows gaming PC (via <a href="https://github.com/ClassicOldSong/Apollo">Apollo</a>): <code>GAMES_PC_HOST</code>, <code>GAMES_PC_MACS</code> (it's woken on demand), <code>APOLLO_USER</code> / <code>APOLLO_PASS</code>. Add an app tile of type <code>pcpower</code> for a wake / shut-down card.</li></ol>
+<p>Hold the PS / Guide button for 1.5 seconds to quit back to the home screen.</p></section>
+
+<section id=find><h2>Find &amp; request <span class="tag core">core</span></h2>
+<p>Search for a film or show from the TV (or type on your phone via a QR code). If you don't have it, one press requests it, and a pop-up tells you when it's ready to watch in Plex.</p>
+<div class=note><b>Bring your own arr stack.</b> This guide doesn't cover building one - Find simply talks to the Radarr and Sonarr you already run. With no URLs set, Find stays hidden.</div>
+<pre><code>RADARR_URL=http://192.168.1.10:7878
+RADARR_KEY=&lt;Radarr → Settings → General → API key&gt;
+SONARR_URL=http://192.168.1.10:8989
+SONARR_KEY=&lt;Sonarr API key&gt;</code></pre></section>
+
+<section id=seasonal><h2>Seasonal themes <span class="tag core">core</span></h2>
+<p>The same home screen dresses up for Christmas, Halloween and Valentine's - the Just arrived row swaps to themed picks from your library. Rules live in <code>hub/config/seasonal.json</code>: a date window, a label (<code>{brand}</code> becomes your box's name) and a filter by Plex library section and genres.</p>
+<pre><code>{ "id": "halloween", "label": "Halloween on {brand}", "from": "10-31", "to": "10-31",
+  "filter": { "sections": [1], "genresAny": ["Horror"] } }</code></pre></section>
+
+<section id=name><h2>Your box, your name <span class="tag core">core</span></h2>
+<p>[re]tuned is the project's name, not your TV's. Give each household its own: set <code>BRAND_NAME</code> for the whole hub, or <code>"brandName"</code> per profile (and <code>"brandWord"</code> to prefix menu items, e.g. "Den Music"). Rename rooms freely - Lounge downstairs, Den upstairs.</p></section>
+
+<section id=addons><h2>Add-ons <span class="tag addon">off by default</span></h2>
+<p>These ship switched off. Each one turns on when its settings are filled in.</p>
+<table><tr><th>Add-on</th><th>How to switch it on</th></tr>
+<tr><td>Action/Classics 24/7 channel</td><td>A virtual film channel built from your Plex films, with themed nights. Edit tiers in <code>config/classics.json</code>, then set <code>"classics": true</code> on a profile.</td></tr>
+<tr><td>Recommendations rows</td><td><code>TMDB_API_KEY</code>; add a room to <code>config/recs.json</code> with a few seed titles; add <code>recs-tv</code> / <code>recs-films</code> rows. Optional <code>ANTHROPIC_API_KEY</code> for an LLM "editor" that tidies the picks.</td></tr>
+<tr><td>Trending on your streaming apps</td><td><code>ENABLE_TRENDING=true</code> and a <code>trending</code> row; shows what's popular on the apps in that room's app list.</td></tr>
+<tr><td>Coming soon</td><td><code>TMDB_API_KEY</code> (+ optional <code>TRAKT_CLIENT_ID</code>); release-day reminders pop up on the TV.</td></tr>
+<tr><td>Radio</td><td>Add stations to <code>config/radio.json</code> (name, colour, stream URL, <code>"type": "hls"</code> or <code>"audio"</code>) and a <code>radio</code> row. Ships with three free SomaFM stations.</td></tr>
+<tr><td>Apple Music</td><td>An Apple Developer account and a MusicKit key: <code>MUSICKIT_TEAM_ID</code>, <code>MUSICKIT_KEY_ID</code>, <code>MUSICKIT_PRIVATE_KEY_B64</code>; pinned playlists in <code>config/music.json</code>; a <code>music</code> row.</td></tr>
+<tr><td>Podcasts</td><td>Built in alongside Music - search, subscribe and resume from the TV. No settings needed.</td></tr>
+<tr><td>Weather (Apple WeatherKit)</td><td>OpenWeather works with just <code>OPENWEATHER_API_KEY</code> and your town; WeatherKit's <code>WEATHERKIT_*</code> keys give rain-in-N-minutes alerts.</td></tr>
+<tr><td>Status strip</td><td>An Uptime Kuma public status page: <code>KUMA_URL</code>, <code>KUMA_SLUG</code>, <code>CRITICAL_MONITORS</code>.</td></tr>
+<tr><td>TV input switching (e.g. a satellite box)</td><td>Home Assistant + an IR blaster or the TV's own integration. Describe inputs in <code>config/inputs.json</code>, add a <code>tv_input</code> app tile, test, then set <code>INPUTS_ARMED=true</code> (it interrupts the TV).</td></tr>
+<tr><td>Ring doorbell</td><td>Add an app tile <code>{ "id": "ring", "type": "ring", "label": "Ring Doorbell" }</code>, open it and sign in on the TV. It runs entirely on the box - nothing goes through the hub.</td></tr>
+<tr><td>Live TV / cameras in a corner</td><td>Settings → Live TV PiP &amp; cameras: the remote's app buttons open live TV or a camera in a small window over whatever is playing.</td></tr>
+<tr><td>Delivery tracker</td><td>Home Assistant's community Amazon integration with live driver tracking: "3 stops away" pops up on the TV.</td></tr>
+</table></section>
+
+<section id=mentions><h2>Honourable mentions <span class="tag hm">ideas, no code</span></h2>
+<p>These lived in the private build that [re]tuned came from. They're left out of the release - mostly because they lean on other companies' services in ways a public project shouldn't ship - but they're good ideas, so here's how you'd start on your own.</p>
+<h3>Ad-free radio relay</h3><p>If you pay for an ad-free tier of a station, run a small headless browser on your server that plays it and re-serves the audio as a plain stream on your LAN, then add that URL to <code>config/radio.json</code>. One shared "house tuner" keeps every room in sync.</p>
+<h3>Podcast ad removal</h3><p>Download episodes on the server, transcribe them with Whisper, ask a local LLM to mark the sponsor segments, cut them out with ffmpeg and serve the clean file to the TV in place of the original.</p>
+<h3>A YouTube subscriptions queue</h3><p>Pick tonight's videos from your subscriptions on your phone or the TV, then hand the list to a YouTube app on the box as one queue. Start from your subscriptions' RSS feeds; the player app has to accept "add to queue" intents.</p>
+<h3>Catch-up straight into Plex</h3><p>Save programmes from your broadcaster's catch-up service into a Plex library after they air, as an alternative to recording off-air with a tuner. Check your local rules on downloading catch-up content first.</p>
+<h3>Coming-soon trailers in Plex</h3><p>Put a trailer in Plex for each film you've requested, so "coming soon" titles appear in your library before they arrive.</p>
+<h3>Your car on the TV</h3><p>Home Assistant's car integrations expose location, charge and destination - show them on a map tile and send a destination to the car from the sofa.</p>
+<h3>Bin day reminder</h3><p>Many councils publish collection days online. Poll yours once a day and pop a "bins out tonight" card on the TV at teatime until someone dismisses it.</p>
+<h3>Your website's live visitors</h3><p>If you run a website with self-hosted analytics (Umami, Plausible, Rybbit…), show how many people are on it right now - floating page names on the bedroom clock screensaver are oddly satisfying.</p>
+<h3>A phone doorbell app</h3><p>Push notifications with a live picture and two-way talk on your phone, using the same hub events that drive the TV pop-up.</p>
+<h3>A "help" button for family</h3><p>For a relative's box: one button that sends you a phone notification with what's on their screen, so you can ring and talk them through it.</p></section>
+
+<section id=help><h2>No support desk</h2>
+<p>[re]tuned is a tool, not a service. There's no helpdesk and no promise of fixes - read the code, change it, make it yours. It's licensed GPL-3.0: if you share a modified version, share its source too, and give it your own name (see <a href="https://github.com/retuned-tv/retuned/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>).</p></section>
+</main>
+<footer>[re]tuned is a name, not a licence. Forks rename. Not affiliated with Google, Plex, Ubiquiti, Ring, Apple or any streaming service.</footer>
+<script>
+const links=[...document.querySelectorAll('.quick a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('here',a.getAttribute('href')==='#'+e.target.id));const h=links.find(a=>a.classList.contains('here'));if(h)h.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+</script>
+</body></html>

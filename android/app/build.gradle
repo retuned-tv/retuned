@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'tv.retuned.app'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId 'tv.retuned.app'
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+
+        // Your hub's address: ./gradlew assembleRelease -PhubUrl=http://192.168.1.10:4600 -Proom=living [-PawayHubUrl=http://<vpn-ip>:4600]
+        buildConfigField 'String', 'HOME_URL', "\"${project.findProperty('hubUrl') ?: 'http://192.168.1.10:4600'}/?room=${project.findProperty('room') ?: 'living'}\""
+        buildConfigField 'String', 'AWAY_HUB', "\"${project.findProperty('awayHubUrl') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.debug }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+
+    implementation 'io.github.jaredmdobson:concentus:1.0.2'
+
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
+    implementation 'androidx.media3:media3-ui:1.8.0'
+}

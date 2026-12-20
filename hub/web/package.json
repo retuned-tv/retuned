@@ -1,0 +1,22 @@
+{
+  "name": "retuned-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "[re]tuned OS web prototype - 1920x1080 D-pad TV stage, served by retuned-hub; ports 1:1 to Compose for TV",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "hls.js": "^1.5.17",
+    "qrcode-generator": "^1.4.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

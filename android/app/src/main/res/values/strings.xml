@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_key_desc">[re]tuned OS: makes the remote\'s HOME button open [re]tuned. Only the HOME key is watched; nothing on screen is read.</string>
+</resources>

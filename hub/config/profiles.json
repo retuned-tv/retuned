@@ -1,0 +1,183 @@
+{
+  "default": "living",
+  "profiles": {
+    "living": {
+      "classics": false,
+      "name": "Living room",
+      "hero": {
+        "mode": "media",
+        "followsFocus": true
+      },
+      "rows": [
+        {
+          "id": "live",
+          "title": "Live now"
+        },
+        {
+          "id": "continue",
+          "title": "Continue"
+        },
+        {
+          "id": "recent",
+          "title": "Just arrived"
+        },
+        {
+          "id": "cameras",
+          "title": "Cameras",
+          "discreet": true
+        },
+        {
+          "id": "home",
+          "title": "Home",
+          "discreet": true
+        },
+        {
+          "id": "apps",
+          "title": "Apps"
+        },
+        {
+          "id": "radio",
+          "title": "Radio"
+        },
+        {
+          "id": "music",
+          "title": "Music"
+        }
+      ],
+      "startupFocus": {
+        "row": "continue",
+        "index": 0
+      },
+      "apps": [
+        {
+          "id": "plex",
+          "type": "app",
+          "label": "Plex",
+          "package": "com.plexapp.android"
+        },
+        {
+          "id": "netflix",
+          "type": "app",
+          "label": "Netflix",
+          "package": "com.netflix.ninja"
+        },
+        {
+          "id": "prime",
+          "type": "app",
+          "label": "Prime Video",
+          "package": "com.amazon.amazonvideo.livingroom"
+        },
+        {
+          "id": "disney",
+          "type": "app",
+          "label": "Disney+",
+          "package": "com.disney.disneyplus"
+        },
+        {
+          "id": "appletv",
+          "type": "app",
+          "label": "Apple TV",
+          "package": "com.apple.atve.androidtv.appletv"
+        },
+        {
+          "id": "playstore",
+          "type": "app",
+          "label": "Play Store",
+          "package": "com.android.vending"
+        },
+        {
+          "id": "settings",
+          "type": "app",
+          "label": "Settings",
+          "package": "com.android.tv.settings"
+        }
+      ],
+      "screensaver": "posters",
+      "find": {
+        "mode": "all"
+      },
+      "liveOneClick": true
+    },
+    "bedroom": {
+      "name": "Bedroom",
+      "hero": {
+        "mode": "media",
+        "followsFocus": true
+      },
+      "rows": [
+        {
+          "id": "live",
+          "title": "Live now"
+        },
+        {
+          "id": "continue",
+          "title": "Continue"
+        },
+        {
+          "id": "recent",
+          "title": "Just arrived"
+        },
+        {
+          "id": "apps",
+          "title": "Apps"
+        },
+        {
+          "id": "radio",
+          "title": "Radio"
+        }
+      ],
+      "startupFocus": {
+        "row": "continue",
+        "index": 0
+      },
+      "apps": [
+        {
+          "id": "plex",
+          "type": "app",
+          "label": "Plex",
+          "package": "com.plexapp.android"
+        },
+        {
+          "id": "netflix",
+          "type": "app",
+          "label": "Netflix",
+          "package": "com.netflix.ninja"
+        },
+        {
+          "id": "prime",
+          "type": "app",
+          "label": "Prime Video",
+          "package": "com.amazon.amazonvideo.livingroom"
+        },
+        {
+          "id": "disney",
+          "type": "app",
+          "label": "Disney+",
+          "package": "com.disney.disneyplus"
+        },
+        {
+          "id": "appletv",
+          "type": "app",
+          "label": "Apple TV",
+          "package": "com.apple.atve.androidtv.appletv"
+        },
+        {
+          "id": "playstore",
+          "type": "app",
+          "label": "Play Store",
+          "package": "com.android.vending"
+        },
+        {
+          "id": "settings",
+          "type": "app",
+          "label": "Settings",
+          "package": "com.android.tv.settings"
+        }
+      ],
+      "screensaver": "clock",
+      "find": {
+        "mode": "all"
+      }
+    }
+  }
+}

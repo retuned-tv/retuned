@@ -1,0 +1,23 @@
+services:
+  tv-transcoder:
+    build: .
+    image: retuned/tv-transcoder:latest
+    container_name: tv-transcoder
+    restart: unless-stopped
+    # NVIDIA GPU (h264_nvenc). Remove the runtime + NVIDIA_* lines to transcode on the CPU instead.
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      TZ: ${TZ:-UTC}
+      HDHR_URL: ${HDHR_URL:-http://192.168.1.30:5004}   # your HDHomeRun
+      PORT: "8888"
+      IDLE_MS: "30000"
+      VIDEO_BITRATE: "5M"
+      REC_ROOT: /recordings
+    ports:
+      - "8888:8888"
+    volumes:
+      - ${RECORDINGS_DIR:-./recordings}:/recordings
+    tmpfs:
+      - /hls

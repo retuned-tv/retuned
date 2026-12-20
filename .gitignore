@@ -1,3 +1,14 @@
+_build/
+_wip/
+node_modules/
+.env
+hub/data/
+hub/web/dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/web/
 Thumbs.db
 .DS_Store
 desktop.ini

@@ -1,0 +1,8 @@
+[Unit]
+Description=Games wolf-bridge (LAN HTTP front for Wolf API, hub only)
+After=docker.service
+[Service]
+ExecStart=/usr/bin/python3 /opt/games/wolf-bridge.py
+Restart=always
+[Install]
+WantedBy=multi-user.target

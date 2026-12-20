@@ -1,0 +1,28 @@
+{
+  "stations": [
+    {
+      "id": "groovesalad",
+      "name": "Groove Salad",
+      "tagline": "SomaFM · ambient and downtempo",
+      "color": "#4C7A34",
+      "type": "audio",
+      "streamUrl": "https://ice1.somafm.com/groovesalad-128-mp3"
+    },
+    {
+      "id": "indiepop",
+      "name": "Indie Pop Rocks!",
+      "tagline": "SomaFM · indie pop",
+      "color": "#C2185B",
+      "type": "audio",
+      "streamUrl": "https://ice1.somafm.com/indiepop-128-mp3"
+    },
+    {
+      "id": "secretagent",
+      "name": "Secret Agent",
+      "tagline": "SomaFM · spy-movie lounge",
+      "color": "#37474F",
+      "type": "audio",
+      "streamUrl": "https://ice1.somafm.com/secretagent-128-mp3"
+    }
+  ]
+}

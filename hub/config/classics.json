@@ -1,0 +1,173 @@
+{
+  "channel": {
+    "id": "action-classics",
+    "name": "Action/Classics",
+    "number": 9
+  },
+  "rules": {
+    "dayStart": "06:00",
+    "matineeFrom": "12:00",
+    "matineeLastStart": "18:00",
+    "aLatestEnd": "24:00",
+    "takeoverStart": "19:00",
+    "takeoverLatestEnd": "02:30",
+    "takeoverEarliestStart": "12:00",
+    "cooldownDays": {
+      "A": 10,
+      "B": 7,
+      "C": 7,
+      "Matinee": 10
+    },
+    "weights": {
+      "daytime": {
+        "C": 3,
+        "B": 1
+      },
+      "matinee": {
+        "Matinee": 3,
+        "B": 1
+      },
+      "evening": {
+        "A": 4,
+        "B": 1
+      },
+      "overnight": {
+        "C": 3,
+        "B": 1
+      }
+    },
+    "sundayMatinee": {
+      "at": "14:00",
+      "rotate": [
+        "Star Wars: Episode IV - A New Hope|1977",
+        "Star Wars: Episode V - The Empire Strikes Back|1980",
+        "Star Wars: Episode VI - Return of the Jedi|1983"
+      ]
+    },
+    "noRepeatDays": 7,
+    "stars": {
+      "films": [
+        "First Blood|1982",
+        "Rambo: First Blood Part II|1985",
+        "Rocky|1976"
+      ],
+      "cooldownDays": 2,
+      "primeAt": "21:00",
+      "primeNightsPerWeek": 4
+    }
+  },
+  "holidays": {
+    "christmas": {
+      "from": "12-18",
+      "to": "01-04",
+      "takeoverEveryOtherNight": true
+    },
+    "bankHolidayWeekends": true,
+    "fixed": {
+      "12-24": "christmas-eve",
+      "12-26": "rocky",
+      "10-31": "ghostbusters",
+      "05-04": "star-wars"
+    },
+    "fastFuriousWeekend": "august",
+    "fixedMatinees": {
+      "12-25": {
+        "film": "Victory|1981",
+        "label": "Christmas Day matinee",
+        "at": "14:00"
+      }
+    }
+  },
+  "takeovers": [
+    {
+      "id": "christmas-eve",
+      "label": "Christmas Eve",
+      "start": "20:00",
+      "films": [
+        "Gremlins|1984",
+        "Die Hard|1988",
+        "Gremlins 2: The New Batch|1990"
+      ]
+    },
+    {
+      "id": "gremlins",
+      "label": "Gremlins Night",
+      "films": [
+        "Gremlins|1984",
+        "Gremlins 2: The New Batch|1990"
+      ]
+    },
+    {
+      "id": "die-hard",
+      "label": "Die Hard Night",
+      "films": [
+        "Die Hard|1988",
+        "Die Hard 2|1990",
+        "Die Hard with a Vengeance|1995"
+      ],
+      "rotation": true
+    },
+    {
+      "id": "rocky",
+      "label": "Rocky Day",
+      "earliestStart": "08:00",
+      "films": [
+        "Rocky|1976",
+        "Rocky II|1979",
+        "Rocky III|1982"
+      ]
+    },
+    {
+      "id": "bttf",
+      "label": "Back to the Future Night",
+      "rotation": true,
+      "films": [
+        "Back to the Future|1985",
+        "Back to the Future Part II|1989",
+        "Back to the Future Part III|1990"
+      ]
+    },
+    {
+      "id": "lethal-weapon",
+      "label": "Lethal Weapon Night",
+      "rotation": true,
+      "films": [
+        "Lethal Weapon|1987",
+        "Lethal Weapon 2|1989",
+        "Lethal Weapon 3|1992"
+      ]
+    }
+  ],
+  "films": {
+    "A": [
+      "2 Fast 2 Furious|2003",
+      "2 Guns|2013",
+      "21 Jump Street|2012"
+    ],
+    "B": [
+      "22 Jump Street|2014",
+      "A Few Good Men|1992",
+      "Action Jackson|1988"
+    ],
+    "C": [
+      "2012|2009",
+      "47 Ronin|2013",
+      "48 Hrs.|1982"
+    ],
+    "Matinee": [
+      "*batteries not included|1987",
+      "10 Things I Hate About You|1999",
+      "40 Years of Rocky: The Birth of a Classic|2020"
+    ],
+    "Takeover": [
+      "Escape Plan|2013",
+      "Gremlins 2: The New Batch|1990",
+      "Gremlins|1984"
+    ],
+    "Out": [
+      "A Bug's Life|1998",
+      "A Close Shave|1996",
+      "A Grand Day Out|1990"
+    ]
+  }
+}

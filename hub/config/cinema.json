@@ -1,0 +1,34 @@
+{
+  "enabled": false,
+  "dimPct": 10,
+  "transition": 3,
+  "restoreTransition": 7,
+  "stopDebounceSec": 20,
+  "hardOff": "",
+  "plexPlayerAddress": "192.168.1.20",
+  "plexPlayerId": "",
+  "lights": [
+    "light.living_room_main",
+    "light.living_room_lamp"
+  ],
+  "pauseAutomations": [],
+  "pausePct": 30,
+  "pauseDelaySec": 3,
+  "apps": [
+    "com.netflix.ninja",
+    "com.disney.disneyplus",
+    "com.amazon.amazonvideo.livingroom",
+    "com.amazon.amazonvideo.livingroom.nvidia",
+    "com.nvidia.bbciplayer",
+    "uk.co.bbc.iplayer",
+    "air.ITVMobilePlayer",
+    "com.channel4.ondemand",
+    "com.channel5.my5",
+    "com.wbd.stream",
+    "com.bskyb.nowtv.beta",
+    "com.apple.atve.androidtv.appletv",
+    "com.google.android.youtube.tv",
+    "org.smarttube.beta"
+  ],
+  "followPlayback": []
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "front-door",
+    "name": "Front door",
+    "protectName": "Front Door",
+    "go2rtcSrc": "front-door",
+    "isDoorbell": true,
+    "portrait": true
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "protectName": "Garden",
+    "go2rtcSrc": "garden"
+  }
+]

@@ -2,13 +2,37 @@
 
 **Your home entertainment hub.** Press HOME for your films, live TV and smart home - turn an Android TV / Google TV box into a TV you control.
 
-[re]tuned is a sideloaded home-screen app for Android TV, fed by a small self-hosted hub that runs in Docker on your home server. It brings the things you already run - your media server, live TV tuner, Home Assistant, cameras and doorbell, games streaming and your own request stack - onto one cinematic, remote-first screen.
+[re]tuned is a sideloaded home screen for Android TV, fed by a small self-hosted hub that runs in Docker on your home server. It brings the things you already run - your media server, live TV tuner, Home Assistant, cameras and doorbell, game streaming and your own request stack - onto one cinematic, remote-first screen.
 
-Website: https://retuned-tv.github.io/retuned/
+**Website and setup guide:** https://retuned-tv.github.io/retuned/ · [Setup guide](https://retuned-tv.github.io/retuned/setup.html)
 
-## Status
+## What's in the box
 
-Early days. The website is live; the hub, the TV app and the setup guide are being prepared for a first public release.
+| Folder | What it is |
+|---|---|
+| `hub/` | The hub: Node API (`app/`), the TV screens (`web/`, Vite + TypeScript), example room config (`config/`), `docker-compose.yml` and `.env.example` |
+| `android/` | The Android TV app (`tv.retuned.app`): HOME button, pop-ups over other apps, players, self-update |
+| `transcoder/` | HDHomeRun → low-latency HLS for live TV and recordings |
+| `games/` | Optional games server (Wolf / Moonlight / RetroArch) |
+| `website/` | This project's website |
+
+## Quick start
+
+```bash
+git clone https://github.com/retuned-tv/retuned.git
+cd retuned/hub && cp .env.example .env    # fill in what you use - blank = off
+docker compose up -d --build
+cd ../android && ./build-apk.sh http://<hub-ip>:4600 living
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Then follow [Make it HOME](https://retuned-tv.github.io/retuned/setup.html#home) to hand it the HOME button.
+
+## Features
+
+Continue in one press (Plex) · Live TV with a proper guide (HDHomeRun, XMLTV or UK Freeview) · Doorbell over anything (UniFi Protect) with microphone talk-back · Home Assistant tiles and Cinema mode · Games (Moonlight) · Find & request (your own Radarr/Sonarr) · Seasonal themes · Your box, your name.
+
+Add-ons ship switched off: a 24/7 film channel, recommendations, trending, coming soon, radio, Apple Music, podcasts, WeatherKit, status strip, TV input switching, Ring, live TV picture-in-picture, delivery tracker.
 
 ## What you bring
 

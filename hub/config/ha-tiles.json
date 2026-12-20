@@ -1,0 +1,26 @@
+[
+  {
+    "id": "main-lights",
+    "name": "Main lights",
+    "icon": "ceiling",
+    "entities": [
+      "light.living_room_main"
+    ]
+  },
+  {
+    "id": "lamp",
+    "name": "Lamp",
+    "icon": "lamp",
+    "entities": [
+      "light.living_room_lamp"
+    ]
+  },
+  {
+    "id": "heating",
+    "name": "Heating",
+    "icon": "thermostat",
+    "entities": [
+      "climate.living_room"
+    ]
+  }
+]

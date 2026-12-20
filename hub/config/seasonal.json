@@ -1,0 +1,45 @@
+{
+  "minTitles": 8,
+  "rules": [
+    {
+      "id": "christmas",
+      "label": "Christmas on {brand}",
+      "from": "12-19",
+      "to": "12-26",
+      "filter": {
+        "sections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween on {brand}",
+      "from": "10-31",
+      "to": "10-31",
+      "filter": {
+        "sections": [
+          1
+        ],
+        "genresAny": [
+          "Horror"
+        ]
+      }
+    },
+    {
+      "id": "valentines",
+      "label": "Valentine's on {brand}",
+      "from": "02-14",
+      "to": "02-14",
+      "filter": {
+        "sections": [
+          1
+        ],
+        "genresAll": [
+          "Romance",
+          "Comedy"
+        ]
+      }
+    }
+  ]
+}

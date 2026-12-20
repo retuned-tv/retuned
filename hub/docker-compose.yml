@@ -1,0 +1,20 @@
+services:
+  retuned-hub:
+    build: .
+    image: retuned/hub:latest
+    container_name: retuned-hub
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: ${TZ:-UTC}
+      PORT: 4600
+      DATA_DIR: /app/data
+      CONFIG_DIR: /app/config
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      # Optional add-ons - uncomment what you use:
+      # - /path/to/games:/media-games:ro          # Games: folder holding library.json
+      # - "/path/to/Coming Soon:/media-soon"      # Coming soon: trailer stand-ins for Plex
+    ports:
+      - "4600:4600"

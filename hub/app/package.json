@@ -1,0 +1,10 @@
+{
+  "name": "retuned-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "[re]tuned hub - one LAN API for the [re]tuned Android TV home screen",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "check": "node --check server.js && node --check lib/util.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
