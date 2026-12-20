@@ -402,6 +402,9 @@ async function get<T>(path: string): Promise<T> {
     const base = (r.headers.get('X-Retuned-Base') || '').replace(/\/+$/, '');
     if (base && HUB && base !== HUB)
         t = t.split(JSON.stringify(base + '/').slice(1, -1)).join(JSON.stringify(HUB + '/').slice(1, -1));
+    // PUBLIC_BASE_URL not set: the hub sends relative links - make them absolute so the app's proxy can reach them
+    if (!base && HUB)
+        t = t.split('"/api/').join('"' + HUB + '/api/').split('"/go2rtc/').join('"' + HUB + '/go2rtc/');
     return JSON.parse(PROXY ? t.split(JSON.stringify(HUB + '/').slice(1, -1)).join(PROXY + '/') : t) as T;
 }
 async function post<T>(path: string, body?: unknown): Promise<T> {
