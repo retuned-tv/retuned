@@ -1,0 +1,141 @@
+# [re]tuned - setup guide for AI assistants
+
+You are helping a person install [re]tuned: a self-hosted home screen for Android TV / Google TV. Follow this file in order. Ask the person for anything marked **ASK**; never guess IPs, tokens or passwords. Confirm before any step that changes their TV, and keep every change undoable.
+
+Human-readable version of this guide: https://retuned-tv.github.io/retuned/setup.html
+
+## 0. Ground rules
+
+- **Never disable or uninstall the stock launcher** (`com.google.android.apps.tv.launcherx` on Google TV). On some boxes that forces a factory reset. [re]tuned sits on top of it.
+- Never unlock the bootloader or touch system partitions. Everything here uses normal adb permissions and is undone by uninstalling the app.
+- Secrets (Plex token, API keys, Home Assistant token) go only in `hub/.env` on the person's server. Never echo them back, commit them, or paste them into chat logs.
+- There is no support desk. If something in the code needs changing, help the person change it in their own copy.
+- Nothing ships with content: no films, ROMs, BIOS files, indexers or download clients.
+
+## 1. Gather what you need (ASK)
+
+| Item | Example | Needed for |
+|---|---|---|
+| Server IP that will run Docker | `192.168.1.10` | Everything |
+| TV box IP and model (4 GB RAM recommended) | `192.168.1.60`, Google TV Streamer | App install |
+| Room name(s) for each box | `living`, `bedroom` | Profiles |
+| Plex URL + token | `http://192.168.1.20:32400` | Continue, Just arrived, screensaver |
+| HDHomeRun IP | `192.168.1.30` | Live TV |
+| Country (UK = Freeview preset; elsewhere = XMLTV) | `UK` / `US` | Guide |
+| UniFi Protect console URL + API key, go2rtc | `https://192.168.1.40` | Cameras, doorbell |
+| Home Assistant URL + long-lived token | `http://192.168.1.50:8123` | Tiles, Cinema mode |
+| Radarr / Sonarr URLs + API keys | | Find & request |
+| Games server / gaming PC details | | Games |
+
+Only the server and the TV box are required. Every other row switches a feature on; skip what they don't have.
+
+Check the tools on the person's computer: `git`, `docker` + `docker compose` (on the server), `adb` (Android platform tools), and for building the app Node 20+, JDK 17+ and the Android SDK.
+
+## 2. Run the hub (on the server)
+
+```bash
+git clone https://github.com/retuned-tv/retuned.git
+cd retuned/hub
+cp .env.example .env
+```
+
+Fill in `.env` with the person's values. Blank = feature off. Always set `PUBLIC_BASE_URL=http://<server-ip>:4600`. Set `TZ` to their timezone.
+
+```bash
+docker compose up -d --build
+curl -s http://localhost:4600/api/health        # expect {"ok":true,...}
+curl -s "http://localhost:4600/api/bootstrap?room=living" | head -c 300
+```
+
+`/api/health` shows which services the hub can see (`haConfigured`, `transcoder`, `go2rtc`, `plexMachineId`). Logs: `docker logs retuned-hub` - an unconfigured service logs "not configured" once; that is normal.
+
+## 3. Configure rooms (hub/config/)
+
+- `profiles.json` - one profile per room: `name`, `rows` (ids: `continue`, `recent`, `live`, `cameras`, `home`, `apps`, `radio`, `music`, `trending`, `recs-tv`, `recs-films`), `apps` (Android package names), `startupFocus`, `screensaver` (`posters` or `clock`). Optional `brandName` / `brandWord` to name the box.
+- `channels.json` - the live TV channel list (see step 6).
+- `cameras.json`, `ha-tiles.json`, `cinema.json`, `radio.json`, `seasonal.json` - see the feature steps.
+
+Edits are picked up in about 10 seconds; no restart needed.
+
+## 4. Build and install the app (person's computer)
+
+On the TV: Settings → System → About → click "Android TV OS build" 7 times, then Developer options → turn on USB / network debugging.
+
+```bash
+cd retuned/android
+./build-apk.sh http://<server-ip>:4600 <room>
+adb connect <tv-ip>:5555           # accept the prompt on the TV
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+Build one APK per room name, or switch rooms later in the app's Settings → Room profile. For a box outside the home reaching the hub over a VPN, add `-PawayHubUrl=http://<vpn-ip>:4600` to the gradle line in `build-apk.sh`.
+
+## 5. Make it HOME (ASK before running - it changes the TV)
+
+```bash
+P=tv.retuned.app
+adb shell settings put secure enabled_accessibility_services $P/.HomeKeyService
+adb shell settings put secure accessibility_enabled 1
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener $P/.QueueWatch
+adb shell pm grant $P android.permission.RECORD_AUDIO
+adb shell pm grant $P android.permission.POST_NOTIFICATIONS
+adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
+adb shell dpm set-active-admin $P/.SleepAdmin
+adb shell settings put secure screensaver_components $P/.RetunedDream
+adb shell am start -n $P/.MainActivity
+```
+
+Verify: press HOME on the remote - [re]tuned should come to the front. Undo everything: `adb uninstall tv.retuned.app` (and clear `enabled_accessibility_services` / `screensaver_components` if the person wants the old values back - read them with `settings get secure ...` before changing them).
+
+## 6. Features - set up only what the person has
+
+| Feature | Settings (`hub/.env` unless noted) | Check |
+|---|---|---|
+| Continue / Just arrived | `PLEX_URL`, `PLEX_TOKEN`, optional `PLEX_RECENT_SECTIONS`; install + sign in to Plex on the box | `/api/plex/ondeck` returns items |
+| Live TV | Run `retuned/transcoder` (`HDHR_URL=http://<hdhr>:5004 docker compose up -d --build`); hub: `HDHR_URL`, `TRANSCODER_URL=http://<server>:8888` | `/api/guide` has channels |
+| Guide (UK) | `FREEVIEW_NID` = their region's Freeview network id; optional `SKY_BOUQUET` | programmes appear in `/api/guide` |
+| Guide (elsewhere) | Build XMLTV with iptv-org/epg (or any XMLTV source); `XMLTV_URL=<url or path, .xml or .xml.gz>`; in `channels.json` each channel: `"source": "xmltv"`, `"xmltvId"`, `number`, `hdhrChannel` | hub log `guide xmltv ok: ...` |
+| Cameras + doorbell | `UNVR_URL`, `UNVR_API_KEY`, `GO2RTC_URL`; add RTSP streams to go2rtc; list cameras in `cameras.json` (`id`, `name`, `protectName`, `go2rtcSrc`, `isDoorbell`); add a `cameras` row | `ALLOW_TEST_EVENTS=true`, then `curl -X POST localhost:4600/api/test/event -d '{"type":"doorbell"}'` pops the camera on the TV |
+| Microphone talk-back | A USB wireless lavalier mic set; plug its receiver into the box (USB-C hub with power pass-through if needed); `RECORD_AUDIO` granted in step 5; if the Assistant grabs the mic button: `adb shell pm disable-user --user 0 com.google.android.katniss` (undo: `pm enable`). Hold the mic button while the doorbell pop-up shows. | Talk-back needs a doorbell with two-way audio in Protect. Cheap receivers may drop off USB minutes after the mics switch off - keep the transmitter on. |
+| Smart home tiles | `HA_URL`, `HA_TOKEN`; tiles in `ha-tiles.json`; a `home` row | tiles toggle |
+| Cinema mode | `cinema.json`: `"enabled": true`, `lights`, `dimPct`, `pausePct`, `plexPlayerAddress` (the box's IP), optional `pauseAutomations` | start a film - lights dim |
+| Games | Set up `retuned/games` (Wolf + RetroArch, NVIDIA GPU, see its README; person supplies ROMs); mount the folder with `library.json` at `/media-games`; `GAMES_SERVER_HOST`, `GAMES_LIBRARY`; install Moonlight on the box and pair once. Optional gaming PC: `GAMES_PC_HOST`, `GAMES_PC_MACS`, `APOLLO_USER`, `APOLLO_PASS` + an app tile `{ "type": "pcpower" }` | `/api/games` lists games |
+| Find & request | Their own Radarr/Sonarr: `RADARR_URL`, `RADARR_KEY`, `SONARR_URL`, `SONARR_KEY`. Do not set up an arr stack for them unless asked - it's out of scope. | search works on the TV |
+| Seasonal themes | `seasonal.json` rules: date window, label (`{brand}` = box name), filter by Plex section ids + genres | on the date, Just arrived changes |
+| Your box, your name | `BRAND_NAME`, or `brandName` / `brandWord` per profile | name shows on the TV |
+
+### Add-ons (off by default)
+
+| Add-on | Switch on with |
+|---|---|
+| 24/7 film channel | `classics.json` tiers, `"classics": true` on a profile |
+| Recommendations | `TMDB_API_KEY`, room entry in `recs.json`, `recs-tv` / `recs-films` rows; optional `ANTHROPIC_API_KEY` |
+| Trending | `ENABLE_TRENDING=true` + `trending` row |
+| Coming soon | `TMDB_API_KEY` (+ optional `TRAKT_CLIENT_ID`) |
+| Radio | stations in `radio.json` + `radio` row |
+| Apple Music | `MUSICKIT_*` (Apple Developer account), `music.json`, `music` row |
+| WeatherKit | `WEATHERKIT_*` (otherwise OpenWeather: `OPENWEATHER_API_KEY`, `TOWN_*`) |
+| Status strip | `KUMA_URL`, `KUMA_SLUG`, `CRITICAL_MONITORS` |
+| TV input switching | `inputs.json` + `tv_input` app tile; test, then `INPUTS_ARMED=true` (it interrupts the TV - ASK first) |
+| Ring doorbell | app tile `{ "id": "ring", "type": "ring", "label": "Ring Doorbell" }`; person signs in on the TV |
+| Live TV / camera PiP | in the app: Settings → Live TV PiP & cameras |
+
+## 7. Finish
+
+- Press HOME, check each configured row fills, play something from Continue, open the guide, fire a test doorbell.
+- Turn `ALLOW_TEST_EVENTS` back to `false`.
+- Tell the person where their settings live (`hub/.env`, `hub/config/`) and how to undo (uninstall the app).
+
+## Troubleshooting
+
+| Symptom | Look at |
+|---|---|
+| TV shows "can't reach the hub" | Box and server on the same network? `curl http://<server-ip>:4600/api/health` from another device; the APK was built with the right `hubUrl` |
+| HOME still opens the stock launcher | `adb shell settings get secure enabled_accessibility_services` contains `tv.retuned.app/.HomeKeyService`; some boxes reset this after updates - run step 5 again |
+| Empty Continue row | `PLEX_TOKEN`, and the Plex user has something On Deck |
+| Live TV won't play / "all tuners busy" | transcoder logs (`docker logs tv-transcoder`), HDHomeRun reachable, tuners free |
+| No pop-up over other apps | `SYSTEM_ALERT_WINDOW` allowed (step 5) |
+| Guide empty | `/api/guide` `errors` field; XMLTV channel ids match `xmltvId` exactly |
+
+Licence: GPL-3.0. Forks must use their own name (see TRADEMARKS.md).

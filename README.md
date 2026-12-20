@@ -28,6 +28,8 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 Then follow [Make it HOME](https://retuned-tv.github.io/retuned/setup.html#home) to hand it the HOME button.
 
+**Setting it up with an AI assistant?** Give it [`ai.setup.guide.md`](ai.setup.guide.md) - a step-by-step brief written for Claude, ChatGPT and other agents.
+
 ## Features
 
 Continue in one press (Plex) · Live TV with a proper guide (HDHomeRun, XMLTV or UK Freeview) · Doorbell over anything (UniFi Protect) with microphone talk-back · Home Assistant tiles and Cinema mode · Games (Moonlight) · Find & request (your own Radarr/Sonarr) · Seasonal themes · Your box, your name.
