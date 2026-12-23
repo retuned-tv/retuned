@@ -73,10 +73,12 @@ adb shell appops set $P REQUEST_INSTALL_PACKAGES allow      # self-update
 adb shell dpm set-active-admin $P/.SleepAdmin               # lets it put the TV back to sleep
 adb shell settings put secure screensaver_components $P/.RetunedDream   # poster screensaver
 adb shell am start -n $P/.MainActivity</code></pre>
-<div class=note>Never disable the stock Google TV launcher - on some boxes that forces a factory reset. [re]tuned sits on top of it instead. Everything above can be undone by uninstalling the app.</div></section>
+<div class=note>Never disable the stock Google TV launcher - on some boxes that forces a factory reset. [re]tuned sits on top of it instead.</div>
+<p><strong>Check it worked:</strong> press HOME on the remote. You should land on [re]tuned. With only the hub running, the home screen is mostly empty: rows appear as you connect each service in the steps below, and a row with nothing to show stays hidden.</p>
+<p><strong>To undo:</strong> on the TV, open Settings → Privacy (or Security) → Device admin apps and turn off [re]tuned, then <code>adb uninstall tv.retuned.app</code>. Android won't uninstall an app that is still a device admin.</p></section>
 
 <section id=config><h2>4 · Configure your rooms</h2>
-<p><code>hub/config/profiles.json</code> holds one profile per room. The app picks its room from the name you built it with (or Settings → Room profile). Each profile chooses its rows, their order, the apps shown, where focus starts and the screensaver:</p>
+<p><code>hub/config/profiles.json</code> holds one profile per room. The TV uses the room you picked when it first started (change it in the app under Settings → Hub address). Each profile chooses its rows, their order, the apps shown, where focus starts and the screensaver:</p>
 <pre><code>{ "default": "living",
   "profiles": {
     "living":  { "name": "Living room", "rows": [{ "id": "continue", "title": "Continue" }, { "id": "recent", "title": "Just arrived" },

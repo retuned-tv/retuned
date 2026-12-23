@@ -18,7 +18,7 @@ Human-readable version of this guide: https://retuned-tv.github.io/retuned/setup
 |---|---|---|
 | Server IP that will run Docker | `192.168.1.10` | Everything |
 | TV box IP and model (4 GB RAM recommended) | `192.168.1.60`, Google TV Streamer | App install |
-| Room name(s) for each box | `living`, `bedroom` | Profiles |
+| Room name(s) for each box | `living`, `bedroom` | Profiles; picked on the TV at first start |
 | Plex URL + token | `http://192.168.1.20:32400` | Continue, Just arrived, screensaver |
 | HDHomeRun IP | `192.168.1.30` | Live TV |
 | Country (UK = Freeview preset; elsewhere = XMLTV) | `UK` / `US` | Guide |
@@ -29,7 +29,7 @@ Human-readable version of this guide: https://retuned-tv.github.io/retuned/setup
 
 Only the server and the TV box are required. Every other row switches a feature on; skip what they don't have.
 
-Check the tools on the person's computer: `git`, `docker` + `docker compose` (on the server), `adb` (Android platform tools), and for building the app Node 20+, JDK 17+ and the Android SDK.
+Check the tools: `git`, `docker` + `docker compose` on the server, and `adb` (Android platform tools) on the person's computer. Node 20+, JDK 17+ and the Android SDK are only needed to build the app from source instead of using the release APK.
 
 ## 2. Run the hub (on the server)
 
@@ -57,7 +57,7 @@ curl -s "http://localhost:4600/api/bootstrap?room=living" | head -c 300
 
 Edits are picked up in about 10 seconds; no restart needed.
 
-## 4. Build and install the app (person's computer)
+## 4. Install the app (person's computer)
 
 On the TV: Settings → System → About → click "Android TV OS build" 7 times, then Developer options → turn on USB / network debugging.
 
@@ -89,7 +89,9 @@ adb shell settings put secure screensaver_components $P/.RetunedDream
 adb shell am start -n $P/.MainActivity
 ```
 
-Verify: press HOME on the remote - [re]tuned should come to the front. Undo everything: `adb uninstall tv.retuned.app` (and clear `enabled_accessibility_services` / `screensaver_components` if the person wants the old values back - read them with `settings get secure ...` before changing them).
+Verify: press HOME on the remote - [re]tuned should come to the front. With only the hub running the home screen is mostly empty; rows appear as each feature in step 6 is connected.
+
+Undo everything: on the TV, Settings → Privacy (or Security) → Device admin apps → turn off [re]tuned (Android refuses to uninstall an active device admin, and `dpm remove-active-admin` is blocked for it), then `adb uninstall tv.retuned.app` (and clear `enabled_accessibility_services` / `screensaver_components` if the person wants the old values back - read them with `settings get secure ...` before changing them).
 
 ## 6. Features - set up only what the person has
 
@@ -128,7 +130,7 @@ Verify: press HOME on the remote - [re]tuned should come to the front. Undo ever
 
 - Press HOME, check each configured row fills, play something from Continue, open the guide, fire a test doorbell.
 - Turn `ALLOW_TEST_EVENTS` back to `false`.
-- Tell the person where their settings live (`hub/.env`, `hub/config/`) and how to undo (uninstall the app).
+- Tell the person where their settings live (`hub/.env` and `hub/config/` on the server; the hub address and room on the TV under Settings → Hub address) and how to undo (step 5).
 
 ## Troubleshooting
 
