@@ -22,9 +22,16 @@
 git clone https://github.com/retuned-tv/retuned.git
 cd retuned/hub && cp .env.example .env    # fill in what you use - blank = off
 docker compose up -d --build
-cd ../android && ./build-apk.sh http://<hub-ip>:4600 living
-adb install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+Then put the TV app on your Android TV / Google TV box. Download [`retuned-tv.apk`](https://github.com/retuned-tv/retuned/releases/latest/download/retuned-tv.apk) from the latest release and install it:
+
+```bash
+adb connect <tv-ip>:5555
+adb install retuned-tv.apk
+```
+
+Open [re]tuned on the TV. On first start it finds your hub on the network (or you type its address) and asks which room the TV is in. Prefer to build it yourself? `cd android && ./build-apk.sh` builds the same app from source.
 
 Then follow [Make it HOME](https://retuned-tv.github.io/retuned/setup.html#home) to hand it the HOME button.
 

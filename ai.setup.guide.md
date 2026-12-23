@@ -61,14 +61,17 @@ Edits are picked up in about 10 seconds; no restart needed.
 
 On the TV: Settings → System → About → click "Android TV OS build" 7 times, then Developer options → turn on USB / network debugging.
 
+Use the ready-made APK from the latest release (no build tools needed):
+
 ```bash
-cd retuned/android
-./build-apk.sh http://<server-ip>:4600 <room>
+curl -LO https://github.com/retuned-tv/retuned/releases/latest/download/retuned-tv.apk
 adb connect <tv-ip>:5555           # accept the prompt on the TV
-adb install -r app/build/outputs/apk/release/app-release.apk
+adb install retuned-tv.apk
 ```
 
-Build one APK per room name, or switch rooms later in the app's Settings → Room profile. For a box outside the home reaching the hub over a VPN, add `-PawayHubUrl=http://<vpn-ip>:4600` to the gradle line in `build-apk.sh`.
+Then have the person open [re]tuned on the TV. The first-start screen offers **Find my hub** (scans the local network for port 4600) or a typed address, plus the room name (must match a room in `hub/config/profiles.json`) and an optional away address for a box that reaches the hub over a VPN such as Tailscale. It can be changed later in the app's Settings → Hub address, or with `adb shell am start -n tv.retuned.app/.SetupActivity`.
+
+Building from source instead: `cd retuned/android && ./build-apk.sh` (needs Node 20+, JDK 17+, Android SDK). `./build-apk.sh http://<server-ip>:4600 <room>` bakes the address in and skips the setup screen.
 
 ## 5. Make it HOME (ASK before running - it changes the TV)
 
@@ -131,7 +134,7 @@ Verify: press HOME on the remote - [re]tuned should come to the front. Undo ever
 
 | Symptom | Look at |
 |---|---|
-| TV shows "can't reach the hub" | Box and server on the same network? `curl http://<server-ip>:4600/api/health` from another device; the APK was built with the right `hubUrl` |
+| TV shows "can't reach the hub" | Box and server on the same network? `curl http://<server-ip>:4600/api/health` from another device; the address in the app's Settings → Hub address is right (press OK on the "can't reach" screen to change it) |
 | HOME still opens the stock launcher | `adb shell settings get secure enabled_accessibility_services` contains `tv.retuned.app/.HomeKeyService`; some boxes reset this after updates - run step 5 again |
 | Empty Continue row | `PLEX_TOKEN`, and the Plex user has something On Deck |
 | Live TV won't play / "all tuners busy" | transcoder logs (`docker logs tv-transcoder`), HDHomeRun reachable, tuners free |

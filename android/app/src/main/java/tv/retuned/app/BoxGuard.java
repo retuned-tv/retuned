@@ -42,6 +42,7 @@ final class BoxGuard {
 
     private static void check(Context c) {
         String home = MainActivity.homeHub, away = MainActivity.AWAY_HUB;
+        if (home.isEmpty()) return;
         String reached = get(home + "/api/health", 5000) == 200 ? home : get(away + "/api/health", 6000) == 200 ? away : null;
         if (reached == null) {
             boolean internet = get("https://connectivitycheck.gstatic.com/generate_204", 5000) == 204;

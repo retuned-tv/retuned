@@ -16,7 +16,7 @@ export function settingsScreen(): Screen {
     el.appendChild(list);
     const items: Item[] = [
         { label: 'Room profile', value: ROOMS[ROOM] || ROOMS.living, run: () => { const ids = Object.keys(ROOMS); setRoom(ids[(ids.indexOf(ROOM) + 1) % ids.length]); } },
-        { label: 'Backend', value: HUB || location.origin },
+        { label: 'Hub address', value: (HUB || location.origin) + ((window as any).RetunedNative?.openSetup ? '  ·  OK to change' : ''), run: () => { const n = (window as any).RetunedNative; if (n?.openSetup) n.openSetup(); else toast('Change the hub address on the TV app'); } },
         { label: 'Shell', value: hasNative ? '[re]tuned shell (native bridge on)' : 'Browser (no native bridge)' },
         { label: 'Version', value: '[re]tuned OS web 0.1.0' },
         { label: 'Reload', value: 'Fetch everything again', run: () => location.reload() },

@@ -11,7 +11,7 @@ import './applemusic.css';
 import './neon.css';
 import { h, nav, stage, setIdle, idlePause, idleResume } from './core';
 import { podPlayer } from './screens/podplayer';
-import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, brandName, brandEl } from './api';
+import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, HUB, brandName, brandEl } from './api';
 import { remoteMusicSearch, remoteMusicPlay } from './screens/applemusic';
 import { openCatchup } from './bridge';
 import { fmtTime } from './core';
@@ -127,8 +127,11 @@ async function boot() {
         b = await api.bootstrap();
     }
     catch {
-        splash.appendChild(h('div', 'splash-sub', "Can't reach [re]tuned hub — retrying…"));
-        setTimeout(() => location.reload(), 10000);
+        const nat = (window as any).RetunedNative;
+        splash.appendChild(h('div', 'splash-sub', "Can't reach [re]tuned hub" + (HUB ? ' at ' + HUB : '') + ' — retrying…' + (nat?.openSetup ? '  Press OK to change the hub address.' : '')));
+        const t = setTimeout(() => location.reload(), 15000);
+        if (nat?.openSetup)
+            window.addEventListener('keydown', function onKey(e) { if (e.key === 'Enter' || e.keyCode === 23) { window.removeEventListener('keydown', onKey); clearTimeout(t); nat.openSetup(); } });
         return;
     }
     perf.lite = Boolean(b.profile.lite);

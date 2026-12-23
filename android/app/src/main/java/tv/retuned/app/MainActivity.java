@@ -42,19 +42,33 @@ import java.io.ByteArrayOutputStream;
 public class MainActivity extends Activity {
     private static final String TAG = "RetunedShell";
     static volatile boolean inForeground = false;
-    static volatile String currentUrl = BuildConfig.HOME_URL;
+    static volatile String currentUrl = "";
 
     static final String LOCAL_HOST = "appassets.androidplatform.net";
     static final String LOCAL = "https://" + LOCAL_HOST + "/";
-    static volatile String hub = origin(BuildConfig.HOME_URL);
-
-    static volatile String homeHub = hub;
-    static final String AWAY_HUB = BuildConfig.AWAY_HUB;
+    // Hub address: set on the TV by SetupActivity (saved in prefs), or baked in at build time with -PhubUrl.
+    static volatile String hub = "";
+    static volatile String homeHub = "";
+    static volatile String AWAY_HUB = "";
     static volatile boolean away = false;
     static volatile String room = "living";
 
+    static void loadHub(android.content.Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("retuned", MODE_PRIVATE);
+        String h = p.getString("hub", "");
+        if (h.isEmpty() && !BuildConfig.HOME_URL.isEmpty()) h = origin(BuildConfig.HOME_URL);
+        homeHub = h;
+        if (!away || hub.isEmpty()) hub = h;
+        AWAY_HUB = p.getString("awayHub", BuildConfig.AWAY_HUB);
+    }
+    static boolean configured() { return !homeHub.isEmpty(); }
+    static void saveHub(android.content.Context c, String h, String awayHub) {
+        c.getSharedPreferences("retuned", MODE_PRIVATE).edit().putString("hub", h).putString("awayHub", awayHub == null ? "" : awayHub).apply();
+        away = false; homeHub = h; hub = h; AWAY_HUB = awayHub == null ? "" : awayHub;
+    }
+
     static String savedRoom(android.content.Context c) {
-        return c.getSharedPreferences("retuned", MODE_PRIVATE).getString("room", "living");
+        return c.getSharedPreferences("retuned", MODE_PRIVATE).getString("room", BuildConfig.DEFAULT_ROOM);
     }
     static void saveRoom(android.content.Context c, String r) {
         if (r == null || r.isEmpty()) return;
@@ -194,6 +208,12 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        loadHub(this);
+        if (!configured()) {
+            startActivity(new Intent(this, SetupActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            finish();
+            return;
+        }
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         WebView.setWebContentsDebuggingEnabled(true);
         trimArt();
@@ -718,6 +738,9 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setRoom(String r) { saveRoom(MainActivity.this, r); }
+
+        @JavascriptInterface
+        public void openSetup() { main.post(() -> startActivity(new Intent(MainActivity.this, SetupActivity.class))); }
 
         @JavascriptInterface
         public void setPipMap(String json) { LivePip.setPipMap(MainActivity.this, json); }

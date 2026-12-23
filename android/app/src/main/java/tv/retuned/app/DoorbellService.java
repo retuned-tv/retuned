@@ -100,6 +100,7 @@ public class DoorbellService extends Service {
     private void loop() {
         boolean primed = false;
         while (running) {
+            if (hub().isEmpty()) { MainActivity.loadHub(this); if (hub().isEmpty()) { try { Thread.sleep(10000); } catch (InterruptedException ie) { return; } continue; } }
             try {
 
                 JSONObject j = new JSONObject(get(hub() + "/api/events/since?room=" + Uri.encode(MainActivity.room) + (primed ? "&seq=" + cursor : "")));

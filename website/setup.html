@@ -52,13 +52,13 @@ docker compose up -d --build
 curl http://localhost:4600/api/health</code></pre>
 <p>The hub builds the TV screens into its image and serves them on port <code>4600</code>. Your room layouts live in <code>hub/config/</code> - edits are picked up within about ten seconds, no restart. Set <code>PUBLIC_BASE_URL</code> to the address the TV will use, e.g. <code>http://192.168.1.10:4600</code>.</p></section>
 
-<section id=app><h2>2 · Build and install the app</h2>
-<p>The app is a thin Android shell around the hub's screens, plus the native parts (HOME button, pop-ups over other apps, players). Build it with your hub's address baked in:</p>
-<pre><code>cd retuned/android
-./build-apk.sh http://192.168.1.10:4600 living     # hub address, room name
-adb connect &lt;tv-ip&gt;:5555
-adb install -r app/build/outputs/apk/release/app-release.apk</code></pre>
-<p>Needs Node 20+, JDK 17+ and the Android SDK; <code>./gradlew</code> fetches Gradle itself. On the TV, turn on <em>Developer options → USB / Network debugging</em> first (Settings → System → About → click <em>Android TV OS build</em> seven times). Optionally add <code>-PawayHubUrl=http://&lt;vpn-ip&gt;:4600</code> in <code>build-apk.sh</code> for a box that lives outside your house and reaches the hub over a VPN such as Tailscale.</p></section>
+<section id=app><h2>2 · Install the app</h2>
+<p>The app is a thin Android shell around the hub's screens, plus the native parts (HOME button, pop-ups over other apps, players). Download <a href="https://github.com/retuned-tv/retuned/releases/latest/download/retuned-tv.apk"><code>retuned-tv.apk</code></a> from the latest release and sideload it. On the TV, turn on <em>Developer options → USB / Network debugging</em> first (Settings → System → About → click <em>Android TV OS build</em> seven times).</p>
+<pre><code>adb connect &lt;tv-ip&gt;:5555
+adb install retuned-tv.apk</code></pre>
+<p>Open [re]tuned on the TV. On first start it asks where your hub is: press <em>Find my hub</em> to scan your network, or type the address (e.g. <code>192.168.1.10:4600</code>). Then give the TV a room name that matches one in <code>hub/config/profiles.json</code>. There's an optional away address for a box that lives outside your house and reaches the hub over a VPN such as Tailscale. Change any of it later in the app's <em>Settings → Hub address</em>.</p>
+<p>Only the hub's address lives on the TV. Your Plex, Home Assistant, camera and other logins stay in the hub's <code>.env</code>.</p>
+<p><strong>Building it yourself?</strong> <code>cd retuned/android &amp;&amp; ./build-apk.sh</code> builds the same app (needs Node 20+, JDK 17+ and the Android SDK; <code>./gradlew</code> fetches Gradle itself). Pass an address, <code>./build-apk.sh http://192.168.1.10:4600 living</code>, to bake it in and skip the setup screen.</p></section>
 
 <section id=home><h2>3 · Make it HOME</h2>
 <p>Android TV doesn't let a sideloaded app replace the launcher outright, so [re]tuned catches the HOME button with an accessibility service and gives itself the permissions it needs over adb. One-off, from your computer:</p>
