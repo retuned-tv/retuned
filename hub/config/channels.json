@@ -4,7 +4,7 @@
     "name": "BBC One",
     "number": 1,
     "source": "freeview",
-    "serviceId": "4170",
+    "freeviewName": "BBC ONE",
     "hdhrChannel": "101",
     "hd": true,
     "logoUrl": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-one-uk.png"
@@ -14,7 +14,7 @@
     "name": "BBC Two",
     "number": 2,
     "source": "freeview",
-    "serviceId": "4287",
+    "freeviewName": "BBC TWO",
     "hdhrChannel": "102",
     "hd": true,
     "logoUrl": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/bbc-two-uk.png"
@@ -24,7 +24,7 @@
     "name": "ITV1",
     "number": 3,
     "source": "freeview",
-    "serviceId": "8281",
+    "freeviewName": "ITV1|STV|UTV",
     "hdhrChannel": "103",
     "hd": true,
     "logoUrl": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/itv-1-uk.png"

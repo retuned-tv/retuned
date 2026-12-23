@@ -71,8 +71,15 @@ module.exports = function createGuide(cfg) {
   }
   async function fetchFreeview() {
     if (!NID) return;
-    const want = channels.filter((c) => c.source === "freeview" && c.serviceId);
-    const bySid = Object.fromEntries(want.map((c) => [String(c.serviceId), c.id]));
+    const want = channels.filter((c) => c.source === "freeview" && (c.serviceId || c.freeviewName));
+    const bySid = Object.fromEntries(want.filter((c) => c.serviceId).map((c) => [String(c.serviceId), c.id]));
+    // Regional channels have a different id in every region, so they are matched by name ("ITV1|STV|UTV" = any of these)
+    const byName = (title) => {
+      const t = String(title || "").toLowerCase();
+      if (/hd$|\+1/.test(t)) return null;
+      const c = want.find((x) => !x.serviceId && x.freeviewName.toLowerCase().split("|").some((n) => t === n || t.startsWith(n + " ")));
+      return c ? c.id : null;
+    };
     const merged = Object.fromEntries(want.map((c) => [c.id, []]));
     for (let d = -BACK_DAYS; d < 3; d++) {
       const dt =  new Date();
@@ -80,7 +87,7 @@ module.exports = function createGuide(cfg) {
       dt.setUTCDate(dt.getUTCDate() + d);
       const j = await getJson(FV + "/tv-guide?nid=" + NID + "&start=" + Math.floor(dt / 1e3), { headers: UA, timeout: 3e4 });
       for (const p of j.data && j.data.programs || []) {
-        const id = bySid[String(p.service_id)];
+        const id = bySid[String(p.service_id)] || byName(p.title);
         if (!id) continue;
         for (const ev of p.events || []) {
           if (!ev.start_time) continue;
