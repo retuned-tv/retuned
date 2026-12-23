@@ -10,7 +10,7 @@ export function musicKit(): Promise<MK> {
     ready = (async () => {
         if (!navigator.requestMediaKeySystemAccess)
             throw new Error('This box cannot play Apple Music (no DRM in this view)');
-        const { token } = await json('/api/music/token');
+        const { token } = await json('/api/music/token').catch((e) => { throw new Error(/ 503$/.test(String(e?.message)) ? "Apple Music isn't set up on this hub yet - see the Apple Music add-on in the setup guide" : e.message); });
         const w = window as MK;
         if (!w.MusicKit) {
             await new Promise<void>((ok, bad) => {

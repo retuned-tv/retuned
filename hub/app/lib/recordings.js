@@ -252,6 +252,7 @@ module.exports = function createRecordings({ dataDir, guide, publicBase, transco
   }
   let plexMeta = {};
   async function plexSync() {
+    if (!plexUrl || !plexToken) return;
     try {
       const s = await section();
       if (!s) return;

@@ -307,6 +307,15 @@ export interface Guide {
 }
 export interface Bootstrap {
     profile: Profile;
+    /** What the hub has set up (absent on older hubs = assume everything). */
+    features?: {
+        plex: boolean;
+        guide: boolean;
+        cameras: boolean;
+        home: boolean;
+        find: boolean;
+        games: boolean;
+    };
     ondeck: Card[];
     recent: Card[];
     recs?: {

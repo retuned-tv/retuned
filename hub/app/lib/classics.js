@@ -159,6 +159,7 @@ module.exports = function createClassics(cfg) {
     };
   }
   async function resolve(force = false) {
+    if (!plexUrl || !plexToken) return;
     const c = C(), hash = crypto.createHash("sha1").update(JSON.stringify([c.films, c.takeovers, c.rules && c.rules.sundayMatinee, c.rules && c.rules.stars, c.holidays && c.holidays.fixedMatinees])).digest("hex");
     if (!force && lib && hash === libHash && Date.now() - libAt < 6 * H) return;
     if (resolving) return resolving;

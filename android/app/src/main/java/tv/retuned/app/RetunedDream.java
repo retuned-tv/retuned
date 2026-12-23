@@ -13,6 +13,7 @@ public class RetunedDream extends DreamService {
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
+        if (MainActivity.hub.isEmpty()) { finish(); return; }   // not set up yet: nothing to show
         setInteractive(false);
         setFullscreen(true);
         String room = MainActivity.savedRoom(this);

@@ -13,6 +13,7 @@ import android.text.InputType;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
@@ -40,7 +41,7 @@ import java.util.concurrent.TimeUnit;
  * First-run (and later) setup: tells this TV where its hub is.
  * The TV only needs the hub's address and a room name. Every other login and key
  * (Plex, Home Assistant, cameras, Radarr/Sonarr) lives in the hub's .env, never on the TV.
- * Open it again from Settings > Hub address, or: adb shell am start -n tv.retuned.app/.SetupActivity
+ * Open it again from Settings > Hub address, or: adb shell am start -n tv.retuned.app/.SetupActivity [--es hub <url> --es room <name>]
  */
 public class SetupActivity extends Activity {
     private static final String TAG = "RetunedSetup";
@@ -61,20 +62,21 @@ public class SetupActivity extends Activity {
         MainActivity.loadHub(this);
         boolean change = MainActivity.configured();
 
+        // Sized to fit a 1080p TV (960x540dp) without scrolling; the status line sits beside Find my hub so it is always in view.
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(INK);
         scroll.setFillViewport(true);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(96), dp(48), dp(96), dp(48));
+        col.setPadding(dp(64), dp(28), dp(64), dp(24));
         scroll.addView(col);
 
-        TextView title = text(change ? "Hub address" : "Set up [re]tuned", 34, Color.WHITE);
+        TextView title = text(change ? "Hub address" : "Set up [re]tuned", 30, Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         col.addView(title);
-        TextView intro = text("This TV needs to know where your [re]tuned hub is \u2013 the small server that feeds it. "
-                + "Your Plex, Home Assistant, camera and other logins live on the hub, not on the TV.", 17, DIM);
-        intro.setPadding(0, dp(8), 0, dp(20));
+        TextView intro = text("This TV needs the address of your [re]tuned hub \u2013 the small server that feeds it. "
+                + "Your Plex, Home Assistant, camera and other logins stay on the hub, not on the TV.", 15, DIM);
+        intro.setPadding(0, dp(4), 0, dp(14));
         col.addView(intro);
 
         LinearLayout findRow = new LinearLayout(this);
@@ -83,31 +85,41 @@ public class SetupActivity extends Activity {
         findBtn = button("Find my hub", false);
         findBtn.setOnClickListener(v -> scan());
         findRow.addView(findBtn);
-        TextView findHint = text("Looks for a hub on port " + PORT + " on this network", 15, DIM);
-        findHint.setPadding(dp(20), 0, 0, 0);
-        findRow.addView(findHint);
+        status = text("Looks for a hub on port " + PORT + " on this network.", 15, DIM);
+        status.setPadding(dp(20), 0, 0, 0);
+        findRow.addView(status, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         col.addView(findRow);
 
         col.addView(label("Hub address"));
         hubIn = field("http://192.168.1.10:" + PORT, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         if (!MainActivity.homeHub.isEmpty()) hubIn.setText(MainActivity.homeHub);
-        col.addView(hubIn);
+        col.addView(hubIn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        col.addView(label("Room"));
+        LinearLayout pair = new LinearLayout(this);
+        pair.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout roomCol = new LinearLayout(this);
+        roomCol.setOrientation(LinearLayout.VERTICAL);
+        roomCol.addView(label("Room"));
         roomIn = field("living", InputType.TYPE_CLASS_TEXT);
         roomIn.setText(MainActivity.savedRoom(this));
-        col.addView(roomIn);
-        col.addView(note("Must match a room in the hub's profiles.json (the examples are living and bedroom)."));
-
-        col.addView(label("Away address (optional)"));
+        roomCol.addView(roomIn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        pair.addView(roomCol, new LinearLayout.LayoutParams(dp(260), LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout awayCol = new LinearLayout(this);
+        awayCol.setOrientation(LinearLayout.VERTICAL);
+        awayCol.addView(label("Away address (optional)"));
         awayIn = field("e.g. http://100.64.0.5:" + PORT, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         awayIn.setText(MainActivity.AWAY_HUB);
-        col.addView(awayIn);
-        col.addView(note("Used when the home address can't be reached, for example over Tailscale when the box is away from home. Leave blank if you don't need it."));
+        awayCol.addView(awayIn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams awayLp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        awayLp.leftMargin = dp(24);
+        pair.addView(awayCol, awayLp);
+        col.addView(pair);
+        col.addView(note("The room must match one in the hub's profiles.json (the examples are living and bedroom). "
+                + "The away address is only for a box that reaches the hub over a VPN such as Tailscale when it's away from home."));
 
         LinearLayout buttons = new LinearLayout(this);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
-        buttons.setPadding(0, dp(24), 0, 0);
+        buttons.setPadding(0, dp(18), 0, 0);
         saveBtn = button("Test & save", true);
         saveBtn.setOnClickListener(v -> testAndSave());
         buttons.addView(saveBtn);
@@ -121,13 +133,33 @@ public class SetupActivity extends Activity {
         }
         col.addView(buttons);
 
-        status = text("", 17, Color.WHITE);
-        status.setPadding(0, dp(20), 0, 0);
-        col.addView(status);
-
         setContentView(scroll);
+        if (applyExtras(getIntent())) return;
         if (change) saveBtn.requestFocus();
         else { findBtn.requestFocus(); scan(); }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        applyExtras(intent);
+    }
+
+    /**
+     * Fill the form from adb so nobody has to type an address with a remote:
+     *   adb shell am start -n tv.retuned.app/.SetupActivity --es hub http://192.168.1.10:4600 --es room living
+     * It only fills the fields in; Test & save still has to be pressed on the TV.
+     */
+    private boolean applyExtras(Intent i) {
+        if (i == null || i.getStringExtra("hub") == null) return false;
+        hubIn.setText(normalise(i.getStringExtra("hub")));
+        if (i.getStringExtra("room") != null) roomIn.setText(i.getStringExtra("room"));
+        if (i.getStringExtra("away") != null) awayIn.setText(normalise(i.getStringExtra("away")));
+        failedFor = null;
+        saveBtn.setText("Test & save");
+        say("Address filled in from your computer. Press OK on Test & save.", true);
+        saveBtn.requestFocus();
+        return true;
     }
 
     @Override
@@ -188,15 +220,18 @@ public class SetupActivity extends Activity {
     private void showRooms(String hub) {
         new Thread(() -> {
             try {
+                // profiles.json is { "default": "living", "profiles": { "living": {...}, "bedroom": {...} } }
                 org.json.JSONObject p = new org.json.JSONObject(get(hub + "/api/profiles", 3000));
+                org.json.JSONObject set = p.optJSONObject("profiles") != null ? p.optJSONObject("profiles") : p;
                 List<String> rooms = new ArrayList<>();
-                for (Iterator<String> it = p.keys(); it.hasNext(); ) { String k = it.next(); if (p.opt(k) instanceof org.json.JSONObject) rooms.add(k); }
+                for (Iterator<String> it = set.keys(); it.hasNext(); ) { String k = it.next(); if (set.opt(k) instanceof org.json.JSONObject) rooms.add(k); }
                 if (rooms.isEmpty()) return;
+                final String def = p.optString("default", "");
                 main.post(() -> {
                     String cur = roomIn.getText().toString().trim();
-                    if (!rooms.contains(cur)) roomIn.setText(rooms.get(0));
+                    if (!rooms.contains(cur)) roomIn.setText(rooms.contains(def) ? def : rooms.get(0));
                     roomIn.setHint(String.join(" or ", rooms));
-                    status.append("\nRooms on this hub: " + String.join(", ", rooms) + ".");
+                    status.append(" Rooms on this hub: " + String.join(", ", rooms) + ".");
                 });
             } catch (Exception ignored) { }
         }, "setup-rooms").start();
@@ -286,7 +321,7 @@ public class SetupActivity extends Activity {
     private TextView label(String s) {
         TextView t = text(s, 16, Color.WHITE);
         t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setPadding(0, dp(22), 0, dp(6));
+        t.setPadding(0, dp(14), 0, dp(6));
         return t;
     }
 
@@ -314,11 +349,19 @@ public class SetupActivity extends Activity {
         EditText e = new EditText(this);
         e.setHint(hint); e.setHintTextColor(Color.parseColor("#55556A"));
         e.setTextColor(Color.WHITE); e.setTextSize(20);
-        e.setSingleLine(true); e.setInputType(type);
+        e.setSingleLine(true); e.setInputType(type | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        // Up/Down always move between fields (by default the first press only moves the cursor)
+        e.setOnKeyListener((v, code, ev) -> {
+            if (ev.getAction() != KeyEvent.ACTION_DOWN) return false;
+            int dir = code == KeyEvent.KEYCODE_DPAD_UP ? View.FOCUS_UP : code == KeyEvent.KEYCODE_DPAD_DOWN ? View.FOCUS_DOWN : 0;
+            View next = dir == 0 ? null : v.focusSearch(dir);
+            if (next == null) return false;
+            next.requestFocus();
+            return true;
+        });
         e.setImeOptions(EditorInfo.IME_ACTION_NEXT | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         e.setPadding(dp(18), dp(12), dp(18), dp(12));
         e.setBackground(states(FIELD, FIELD));
-        e.setLayoutParams(new LinearLayout.LayoutParams(dp(720), LinearLayout.LayoutParams.WRAP_CONTENT));
         return e;
     }
 

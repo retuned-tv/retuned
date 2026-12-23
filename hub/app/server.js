@@ -245,8 +245,18 @@ const seasonalFor = (p) => {
   const s = plex.seasonalState();
   return s && s.rule && s.rule.label ? { ...s, rule: { ...s.rule, label: s.rule.label.replace(/\{brand\}/g, brandOf(p)) } } : s;
 };
+// What is actually set up. The TV hides rows and menu items for anything that is off, so a fresh hub looks clean.
+const features = () => ({
+  plex: Boolean(E.PLEX_URL && E.PLEX_TOKEN),
+  guide: Boolean(E.HDHR_URL || TRANSCODER_URL || E.XMLTV_URL || E.FREEVIEW_NID || home.configured),
+  cameras: Boolean(GO2RTC_URL || E.UNVR_URL),
+  home: Boolean(home.configured),
+  find: Boolean(E.RADARR_URL || E.SONARR_URL),
+  games: Boolean(E.GAMES_SERVER_HOST || E.GAMES_PC_HOST || E.GAMES_PC2_HOST || E.GAMES_BOX_READY)
+});
 route("GET", /^\/api\/bootstrap$/, async (q, res) => {
-  const p = profileFor(q.get("room"));
+  const p = profileFor(q.get("room")), ft = features();
+  if (p.classics) ft.guide = true;
   const guest = Boolean(p.guest), rc = conf("radio.json", {});
   send(res, 200, {
     profile: p,
@@ -255,8 +265,9 @@ route("GET", /^\/api\/bootstrap$/, async (q, res) => {
     seasonal: seasonalFor(p),
     weather: weatherFor(q.get("room")),
     status: guest ? null : misc.status(),
-    cameras: guest ? [] : cams.list(),
-    camActivity: guest ? {} : cams.activity(),
+    features: ft,
+    cameras: guest || !ft.cameras ? [] : cams.list(),
+    camActivity: guest ? {} : ft.cameras ? cams.activity() : null,
     ha: guest ? [] : home.tiles(),
     radio: radioFor(p, rc),
     recs: recsFor(p.id),
@@ -274,6 +285,7 @@ route("GET", /^\/api\/events\/since$/, (q, res) => {
 route("GET", /^\/api\/cameras\/activity$/, (q, res) => send(res, 200, cams.activity()));
 route("GET", /^\/api\/guide$/, async (q, res) => {
   const hours = +(q.get("hours") || 12), back = +(q.get("back") || 2), g = guide.snapshot(hours, Boolean(TRANSCODER_URL), back);
+  if (!features().guide) { g.channels = []; g.programmes = []; }   // live TV not set up at all: don't show the example channels
   if (q.get("room") && profileFor(q.get("room")).classics) {
     try {
       const now = Date.now(), c = await classics.guide(now - Math.min(Math.max(back, 0), 168) * 36e5, now + Math.min(Math.max(hours, 1), 48) * 36e5);

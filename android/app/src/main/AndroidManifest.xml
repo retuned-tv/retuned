@@ -39,6 +39,7 @@
             android:name=".SetupActivity"
             android:exported="true"
             android:label="[re]tuned setup"
+            android:launchMode="singleTop"
             android:screenOrientation="landscape"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode" />

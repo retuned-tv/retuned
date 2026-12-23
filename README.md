@@ -29,9 +29,10 @@ Then put the TV app on your Android TV / Google TV box. Download [`retuned-tv.ap
 ```bash
 adb connect <tv-ip>:5555
 adb install retuned-tv.apk
+adb shell am start -n tv.retuned.app/.MainActivity
 ```
 
-Open [re]tuned on the TV. On first start it finds your hub on the network (or you type its address) and asks which room the TV is in. Prefer to build it yourself? `cd android && ./build-apk.sh` builds the same app from source.
+That opens [re]tuned on the TV. On first start it finds your hub on the network (or you type its address) and asks which room the TV is in. Prefer to build it yourself? `cd android && ./build-apk.sh` builds the same app from source.
 
 Then follow [Make it HOME](https://retuned-tv.github.io/retuned/setup.html#home) to hand it the HOME button.
 
@@ -45,7 +46,7 @@ Add-ons ship switched off: a 24/7 film channel, recommendations, trending, comin
 
 ## What you bring
 
-- An Android TV or Google TV box
+- An Android TV or Google TV box (Android 11 or newer)
 - A home server running Docker
 - Optional: a media server, Home Assistant and cameras, a TV tuner, your own media-request stack
 

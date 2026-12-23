@@ -17,7 +17,7 @@ Human-readable version of this guide: https://retuned-tv.github.io/retuned/setup
 | Item | Example | Needed for |
 |---|---|---|
 | Server IP that will run Docker | `192.168.1.10` | Everything |
-| TV box IP and model (4 GB RAM recommended) | `192.168.1.60`, Google TV Streamer | App install |
+| TV box IP and model (Android 11 or newer; 4 GB RAM recommended) | `192.168.1.60`, Google TV Streamer | App install |
 | Room name(s) for each box | `living`, `bedroom` | Profiles; picked on the TV at first start |
 | Plex URL + token | `http://192.168.1.20:32400` | Continue, Just arrived, screensaver |
 | HDHomeRun IP | `192.168.1.30` | Live TV |
@@ -39,7 +39,7 @@ cd retuned/hub
 cp .env.example .env
 ```
 
-Fill in `.env` with the person's values. Blank = feature off. Always set `PUBLIC_BASE_URL=http://<server-ip>:4600`. Set `TZ` to their timezone.
+Fill in `.env` with the person's values. Blank = feature off, and the hub starts fine with everything blank. Leave `PUBLIC_BASE_URL` blank (only set it to `http://<server-ip>:4600` if pictures or video fail to load on the TV). Set `TZ` to their timezone. After any later change to `.env`, run `docker compose up -d` again.
 
 ```bash
 docker compose up -d --build
@@ -67,29 +67,42 @@ Use the ready-made APK from the latest release (no build tools needed):
 curl -LO https://github.com/retuned-tv/retuned/releases/latest/download/retuned-tv.apk
 adb connect <tv-ip>:5555           # accept the prompt on the TV
 adb install retuned-tv.apk
+adb shell am start -n tv.retuned.app/.MainActivity
 ```
 
-Then have the person open [re]tuned on the TV. The first-start screen offers **Find my hub** (scans the local network for port 4600) or a typed address, plus the room name (must match a room in `hub/config/profiles.json`) and an optional away address for a box that reaches the hub over a VPN such as Tailscale. It can be changed later in the app's Settings → Hub address, or with `adb shell am start -n tv.retuned.app/.SetupActivity`.
+If `adb connect <tv-ip>:5555` is refused, the box uses Wireless debugging (most newer Google TV boxes): Developer options → Wireless debugging → Pair device with pairing code, then `adb pair <tv-ip>:<pairing-port>` with the code, then `adb connect <tv-ip>:<port>` using the "IP address & port" shown on the Wireless debugging screen (it changes when the box restarts; `adb mdns services` lists it).
+
+The last command opens [re]tuned on the TV. To save the person typing with a remote, fill the first-start screen in for them and ask them to press OK on **Test & save**:
+
+```bash
+adb shell am start -n tv.retuned.app/.SetupActivity --es hub http://<server-ip>:4600 --es room <room>
+```
+
+Otherwise the first-start screen offers **Find my hub** (scans the local network for port 4600) or a typed address, plus the room name (must match a room in `hub/config/profiles.json`) and an optional away address for a box that reaches the hub over a VPN such as Tailscale. It can be changed later in the app's Settings → Hub address, or with `adb shell am start -n tv.retuned.app/.SetupActivity`.
 
 Building from source instead: `cd retuned/android && ./build-apk.sh` (needs Node 20+, JDK 17+, Android SDK). `./build-apk.sh http://<server-ip>:4600 <room>` bakes the address in and skips the setup screen.
 
 ## 5. Make it HOME (ASK before running - it changes the TV)
 
+These lines use no shell variables, so they run unchanged in PowerShell, cmd, macOS and Linux terminals. First read the current values (`adb shell settings get secure enabled_accessibility_services` and `... screensaver_components`) so they can be put back.
+
 ```bash
-P=tv.retuned.app
-adb shell settings put secure enabled_accessibility_services $P/.HomeKeyService
+adb shell settings put secure enabled_accessibility_services tv.retuned.app/.HomeKeyService
 adb shell settings put secure accessibility_enabled 1
-adb shell appops set $P SYSTEM_ALERT_WINDOW allow
-adb shell cmd notification allow_listener $P/.QueueWatch
-adb shell pm grant $P android.permission.RECORD_AUDIO
-adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
-adb shell dpm set-active-admin $P/.SleepAdmin
-adb shell settings put secure screensaver_components $P/.RetunedDream
-adb shell am start -n $P/.MainActivity
+adb shell pm grant tv.retuned.app android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set tv.retuned.app SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener tv.retuned.app/.QueueWatch
+adb shell pm grant tv.retuned.app android.permission.RECORD_AUDIO
+adb shell pm grant tv.retuned.app android.permission.POST_NOTIFICATIONS
+adb shell appops set tv.retuned.app REQUEST_INSTALL_PACKAGES allow
+adb shell dpm set-active-admin tv.retuned.app/.SleepAdmin
+adb shell settings put secure screensaver_components tv.retuned.app/.RetunedDream
+adb shell am start -n tv.retuned.app/.MainActivity
 ```
 
-Verify: press HOME on the remote - [re]tuned should come to the front. With only the hub running the home screen is mostly empty; rows appear as each feature in step 6 is connected.
+The `WRITE_SECURE_SETTINGS` grant lets the app switch its HOME button service back on if a system update turns it off. If the person already uses another accessibility service, keep it: set `enabled_accessibility_services` to `<their existing value>:tv.retuned.app/.HomeKeyService`.
+
+Verify: press HOME on the remote - [re]tuned should come to the front. With nothing in `.env` yet the home screen shows only the Apps and Radio rows and says "Nothing connected yet"; rows and menu items appear as each feature in step 6 is connected.
 
 Undo everything: on the TV, Settings → Privacy (or Security) → Device admin apps → turn off [re]tuned (Android refuses to uninstall an active device admin, and `dpm remove-active-admin` is blocked for it), then `adb uninstall tv.retuned.app` (and clear `enabled_accessibility_services` / `screensaver_components` if the person wants the old values back - read them with `settings get secure ...` before changing them).
 
@@ -137,7 +150,7 @@ Undo everything: on the TV, Settings → Privacy (or Security) → Device admin 
 | Symptom | Look at |
 |---|---|
 | TV shows "can't reach the hub" | Box and server on the same network? `curl http://<server-ip>:4600/api/health` from another device; the address in the app's Settings → Hub address is right (press OK on the "can't reach" screen to change it) |
-| HOME still opens the stock launcher | `adb shell settings get secure enabled_accessibility_services` contains `tv.retuned.app/.HomeKeyService`; some boxes reset this after updates - run step 5 again |
+| HOME still opens the stock launcher | `adb shell settings get secure enabled_accessibility_services` contains `tv.retuned.app/.HomeKeyService`; some boxes reset this after updates - with the `WRITE_SECURE_SETTINGS` grant from step 5 the app turns it back on by itself when opened, otherwise run step 5 again |
 | Empty Continue row | `PLEX_TOKEN`, and the Plex user has something On Deck |
 | Live TV won't play / "all tuners busy" | transcoder logs (`docker logs tv-transcoder`), HDHomeRun reachable, tuners free |
 | No pop-up over other apps | `SYSTEM_ALERT_WINDOW` allowed (step 5) |

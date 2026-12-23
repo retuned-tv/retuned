@@ -184,6 +184,8 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             if (p)
                 out.push({ kind: 'live', key: 'live:' + ch.id + p.start, prog: p, ch });
         }
+        if (!g.channels.length)
+            return [];
         out.sort((a, b2) => (a.kind === 'live' && b2.kind === 'live' ? Number(!!b2.ch.classics) - Number(!!a.ch.classics) || Number(b2.ch.live) - Number(a.ch.live) || a.ch.number - b2.ch.number : 0));
         return [...out.slice(0, 7), { kind: 'guide', key: 'guide' }];
     }
@@ -500,6 +502,12 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             }
         });
     }
+    function firstRunText(): string {
+        const ft = b.features;
+        if (!ft || ft.plex || ft.guide || ft.cameras || ft.home)
+            return '';
+        return "Nothing connected yet - add Plex, live TV, cameras and more in the hub's .env file";
+    }
     function camText(): string {
         const a = b.camActivity;
         if (!a)
@@ -525,7 +533,7 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
             if (b.status)
                 stLeft.append(dot, h('span', undefined, txt + '  ·  ' + camText() + (offline ? '  ·  Offline, showing last data' : '')));
             else
-                stLeft.append(h('span', 'dot ' + (offline ? 'amber' : 'green')), h('span', undefined, (offline ? 'Offline, showing last data  ·  ' : 'Hub online  ·  ') + camText()));
+                stLeft.append(h('span', 'dot ' + (offline ? 'amber' : 'green')), h('span', undefined, (offline ? 'Offline, showing last data  ·  ' : 'Hub online  ·  ') + (camText() || firstRunText())));
         const w = b.weather;
         weather.innerHTML = '';
         if (w) {
@@ -543,8 +551,11 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
         menuItems.length = 0;
         menuItems.push({ label: 'Home', run: () => closeMenu() });
         menuItems.push({ label: brandPrefix() + 'Music', run: () => { closeMenu(); nav.push(appleMusicScreen(b.profile.guest ? 'home' : 'podcasts')); } });
-        menuItems.push({ label: 'Find', run: () => { closeMenu(); nav.push(findScreen()); } });
-        menuItems.push({ label: gamesName(), run: () => { closeMenu(); nav.push(gamesScreen()); } });
+        const ft = b.features;
+        if (ft?.find !== false)
+            menuItems.push({ label: 'Find', run: () => { closeMenu(); nav.push(findScreen()); } });
+        if (ft?.games !== false)
+            menuItems.push({ label: gamesName(), run: () => { closeMenu(); nav.push(gamesScreen()); } });
         if (b.profile.liveTv)
             menuItems.push({ label: 'Live TV', run: () => {
                     closeMenu();
@@ -553,14 +564,16 @@ export function homeScreen(boot: Bootstrap, guide: Guide | null): Screen & {
                     else
                         toast('Live TV is still loading');
                 } });
-        menuItems.push({ label: brandPrefix() + 'View', run: () => {
-                closeMenu();
-                if (g)
-                    nav.push(guideScreen(g));
-                else
-                    toast(brandPrefix() + 'View is still loading');
-            } });
-        menuItems.push({ label: 'Recordings', sub: true, run: () => { closeMenu(); nav.push(recordingsScreen()); } });
+        if (ft?.guide !== false) {
+            menuItems.push({ label: brandPrefix() + 'View', run: () => {
+                    closeMenu();
+                    if (g)
+                        nav.push(guideScreen(g));
+                    else
+                        toast(brandPrefix() + 'View is still loading');
+                } });
+            menuItems.push({ label: 'Recordings', sub: true, run: () => { closeMenu(); nav.push(recordingsScreen()); } });
+        }
         if (b.weather)
             menuItems.push({ label: 'Weather', run: () => { closeMenu(); nav.push(weatherScreen(b.weather!)); } });
         if (b.cameras.length)

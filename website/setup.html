@@ -38,7 +38,7 @@ footer{width:min(91%,980px);margin:auto;padding:40px 0;color:#9a9aab;font-size:1
 
 <section id=need><h2>What you need</h2>
 <table><tr><th>Thing</th><th>Why</th></tr>
-<tr><td>An Android TV or Google TV box (4 GB RAM recommended, e.g. a Google TV Streamer or NVIDIA Shield)</td><td>Runs the [re]tuned app</td></tr>
+<tr><td>An Android TV or Google TV box running Android 11 or newer (4 GB RAM recommended, e.g. a Google TV Streamer or NVIDIA Shield)</td><td>Runs the [re]tuned app</td></tr>
 <tr><td>A home server running Docker (any Linux box, NAS or VM)</td><td>Runs the hub that feeds the TV</td></tr>
 <tr><td>A computer with <a href="https://developer.android.com/tools/releases/platform-tools">adb</a> (Android platform tools)</td><td>Installs the app and gives it its permissions</td></tr>
 <tr><td>Optional: Plex, an HDHomeRun tuner, UniFi Protect cameras, Home Assistant, Radarr/Sonarr, a games server</td><td>Each one switches a feature on</td></tr></table>
@@ -50,31 +50,35 @@ cd retuned/hub
 cp .env.example .env        # fill in what you use - blank = off
 docker compose up -d --build
 curl http://localhost:4600/api/health</code></pre>
-<p>The hub builds the TV screens into its image and serves them on port <code>4600</code>. Your room layouts live in <code>hub/config/</code> - edits are picked up within about ten seconds, no restart. Set <code>PUBLIC_BASE_URL</code> to the address the TV will use, e.g. <code>http://192.168.1.10:4600</code>.</p></section>
+<p>The hub builds the TV screens into its image and serves them on port <code>4600</code>. Your room layouts live in <code>hub/config/</code> - edits are picked up within about ten seconds, no restart. The hub starts fine with <code>.env</code> left completely blank, so you can get the TV working first and add services one at a time. After you change <code>.env</code>, run <code>docker compose up -d</code> again to apply it.</p></section>
 
 <section id=app><h2>2 · Install the app</h2>
 <p>The app is a thin Android shell around the hub's screens, plus the native parts (HOME button, pop-ups over other apps, players). Download <a href="https://github.com/retuned-tv/retuned/releases/latest/download/retuned-tv.apk"><code>retuned-tv.apk</code></a> from the latest release and sideload it. On the TV, turn on <em>Developer options → USB / Network debugging</em> first (Settings → System → About → click <em>Android TV OS build</em> seven times).</p>
 <pre><code>adb connect &lt;tv-ip&gt;:5555
-adb install retuned-tv.apk</code></pre>
-<p>Open [re]tuned on the TV. On first start it asks where your hub is: press <em>Find my hub</em> to scan your network, or type the address (e.g. <code>192.168.1.10:4600</code>). Then give the TV a room name that matches one in <code>hub/config/profiles.json</code>. There's an optional away address for a box that lives outside your house and reaches the hub over a VPN such as Tailscale. Change any of it later in the app's <em>Settings → Hub address</em>.</p>
+adb install retuned-tv.apk
+adb shell am start -n tv.retuned.app/.MainActivity</code></pre>
+<p><strong>If <code>adb connect</code> is refused,</strong> your box uses <em>Wireless debugging</em> instead (most newer Google TV boxes do). In Developer options open <em>Wireless debugging → Pair device with pairing code</em>, run <code>adb pair &lt;tv-ip&gt;:&lt;pairing-port&gt;</code> and type the code shown. Then connect with the <em>IP address &amp; port</em> shown at the top of the Wireless debugging screen: <code>adb connect &lt;tv-ip&gt;:&lt;port&gt;</code>. That port changes when the box restarts.</p>
+<p>The last line opens [re]tuned on the TV (it's also in the TV's app list). On first start it asks where your hub is: press <em>Find my hub</em> to scan your network, or type the address (e.g. <code>192.168.1.10:4600</code>). Then give the TV a room name that matches one in <code>hub/config/profiles.json</code>. There's an optional away address for a box that lives outside your house and reaches the hub over a VPN such as Tailscale. Change any of it later in the app's <em>Settings → Hub address</em>.</p>
+<p><strong>Rather not type on the TV?</strong> Fill the screen in from your computer, then press OK on <em>Test &amp; save</em>: <code>adb shell am start -n tv.retuned.app/.SetupActivity --es hub http://192.168.1.10:4600 --es room living</code></p>
 <p>Only the hub's address lives on the TV. Your Plex, Home Assistant, camera and other logins stay in the hub's <code>.env</code>.</p>
 <p><strong>Building it yourself?</strong> <code>cd retuned/android &amp;&amp; ./build-apk.sh</code> builds the same app (needs Node 20+, JDK 17+ and the Android SDK; <code>./gradlew</code> fetches Gradle itself). Pass an address, <code>./build-apk.sh http://192.168.1.10:4600 living</code>, to bake it in and skip the setup screen.</p></section>
 
 <section id=home><h2>3 · Make it HOME</h2>
 <p>Android TV doesn't let a sideloaded app replace the launcher outright, so [re]tuned catches the HOME button with an accessibility service and gives itself the permissions it needs over adb. One-off, from your computer:</p>
-<pre><code>P=tv.retuned.app
-adb shell settings put secure enabled_accessibility_services $P/.HomeKeyService
+<pre><code>adb shell settings put secure enabled_accessibility_services tv.retuned.app/.HomeKeyService
 adb shell settings put secure accessibility_enabled 1
-adb shell appops set $P SYSTEM_ALERT_WINDOW allow          # pop-ups over other apps
-adb shell cmd notification allow_listener $P/.QueueWatch    # knows when other apps play (Cinema mode)
-adb shell pm grant $P android.permission.RECORD_AUDIO       # microphone talk-back
-adb shell pm grant $P android.permission.POST_NOTIFICATIONS
-adb shell appops set $P REQUEST_INSTALL_PACKAGES allow      # self-update
-adb shell dpm set-active-admin $P/.SleepAdmin               # lets it put the TV back to sleep
-adb shell settings put secure screensaver_components $P/.RetunedDream   # poster screensaver
-adb shell am start -n $P/.MainActivity</code></pre>
+adb shell pm grant tv.retuned.app android.permission.WRITE_SECURE_SETTINGS
+adb shell appops set tv.retuned.app SYSTEM_ALERT_WINDOW allow
+adb shell cmd notification allow_listener tv.retuned.app/.QueueWatch
+adb shell pm grant tv.retuned.app android.permission.RECORD_AUDIO
+adb shell pm grant tv.retuned.app android.permission.POST_NOTIFICATIONS
+adb shell appops set tv.retuned.app REQUEST_INSTALL_PACKAGES allow
+adb shell dpm set-active-admin tv.retuned.app/.SleepAdmin
+adb shell settings put secure screensaver_components tv.retuned.app/.RetunedDream
+adb shell am start -n tv.retuned.app/.MainActivity</code></pre>
+<p>Copy and paste the lot - they work the same in Windows, macOS and Linux terminals. In order, they: hand over the HOME button (lines 1-2) and let the app switch it back on if a system update turns it off (3); allow pop-ups over other apps (4); let it see when other apps are playing, for Cinema mode (5); allow the microphone and notifications (6-7) and self-update (8); let it put the TV back to sleep (9); set the poster screensaver (10); and open the app (11).</p>
 <div class=note>Never disable the stock Google TV launcher - on some boxes that forces a factory reset. [re]tuned sits on top of it instead.</div>
-<p><strong>Check it worked:</strong> press HOME on the remote. You should land on [re]tuned. With only the hub running, the home screen is mostly empty: rows appear as you connect each service in the steps below, and a row with nothing to show stays hidden.</p>
+<p><strong>Check it worked:</strong> press HOME on the remote. You should land on [re]tuned. With nothing in <code>.env</code> yet, the home screen shows just your apps and a few radio stations and says "Nothing connected yet". Rows and menu items appear as you connect each service in the steps below; anything you haven't set up stays hidden.</p>
 <p><strong>To undo:</strong> on the TV, open Settings → Privacy (or Security) → Device admin apps and turn off [re]tuned, then <code>adb uninstall tv.retuned.app</code>. Android won't uninstall an app that is still a device admin.</p></section>
 
 <section id=config><h2>4 · Configure your rooms</h2>
