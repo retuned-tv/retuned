@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
     static void saveHub(android.content.Context c, String h, String awayHub) {
         c.getSharedPreferences("retuned", MODE_PRIVATE).edit().putString("hub", h).putString("awayHub", awayHub == null ? "" : awayHub).apply();
         away = false; homeHub = h; hub = h; AWAY_HUB = awayHub == null ? "" : awayHub;
+        BoxGuard.reset();
     }
 
     static String savedRoom(android.content.Context c) {
@@ -257,6 +258,7 @@ public class MainActivity extends Activity {
         setContentView(web);
         currentUrl = startUrl(getIntent());
         web.loadUrl(currentUrl);
+        BoxGuard.start(this);   // also runs when the HOME button service isn't switched on
         pickHub();
 
         android.content.IntentFilter sf = new android.content.IntentFilter(Intent.ACTION_SCREEN_OFF); sf.addAction(Intent.ACTION_SCREEN_ON);
@@ -345,10 +347,14 @@ public class MainActivity extends Activity {
         } catch (Exception e) { return false; }
     }
 
+    private final Runnable hubRetry = this::pickHub;
     void pickHub() {
         new Thread(() -> {
             String want = reachable(homeHub, 1500) ? homeHub : !AWAY_HUB.isEmpty() && reachable(AWAY_HUB, 5000) ? AWAY_HUB : null;
-            if (want == null || want.equals(hub)) return;
+            main.removeCallbacks(hubRetry);
+            // neither answered (a VPN can take 2 minutes after a cold start): keep looking until one does
+            if (want == null) { if (!isDestroyed()) main.postDelayed(hubRetry, 6000); return; }
+            if (want.equals(hub)) return;
             away = AWAY_HUB.equals(want);
             Log.i(TAG, "hub -> " + want + (away ? " (away, over Tailscale)" : " (home)"));
             main.post(() -> {
@@ -437,9 +443,19 @@ public class MainActivity extends Activity {
         if (cam != null) main.postDelayed(() -> web.evaluateJavascript("window.__retunedOpenCamera && window.__retunedOpenCamera('" + cam.replace("'", "") + "')", null), 300);
     }
 
+    private static java.lang.ref.WeakReference<MainActivity> self = new java.lang.ref.WeakReference<>(null);
+    /** Tells the page that the hub has been out of reach for 2 minutes, or that it is back. */
+    static void tellOffline(final boolean off) {
+        final MainActivity a = self.get(); if (a == null || a.web == null) return;
+        a.main.post(() -> { if (inForeground) a.web.evaluateJavascript("window.__retunedOffline && window.__retunedOffline(" + off + ")", null); });
+    }
+
     @Override
     protected void onResume() {
         super.onResume(); inForeground = true; immersive(); web.onResume();
+        self = new java.lang.ref.WeakReference<>(this);
+        HomeKeyService.allowLauncherUntil = 0;
+        if (BoxGuard.offline) main.postDelayed(() -> { if (BoxGuard.offline) tellOffline(true); }, 3000); else tellOffline(false);
         HomeKeyGuard.ensure(this, "resume");
         web.evaluateJavascript("window.__retunedResume && window.__retunedResume()", null);
         if (pendingPlay != null) {
@@ -738,6 +754,42 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setRoom(String r) { saveRoom(MainActivity.this, r); }
+
+        /** True while the hub has been out of reach for 2 minutes or more (the page asks after it loads). */
+        @JavascriptInterface
+        public boolean hubOffline() { return BoxGuard.offline; }
+        /** "Try again": look for the hub now, at its home and away address. */
+        @JavascriptInterface
+        public void findHub() { pickHub(); }
+
+        /** Android's own screens: "apps" = the full app list, "wifi" = network settings, anything else = settings. */
+        @JavascriptInterface
+        public boolean openSettings(String what) {
+            String[] acts = "apps".equals(what) ? new String[] { "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", "android.settings.MANAGE_APPLICATIONS_SETTINGS", "android.settings.SETTINGS" }
+                : "wifi".equals(what) ? new String[] { "android.settings.WIFI_SETTINGS", "android.settings.SETTINGS" }
+                : new String[] { "android.settings.SETTINGS" };
+            for (String a : acts) {
+                try { startActivity(new Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true; } catch (Exception e) { Log.w(TAG, a + ": " + e); }
+            }
+            return false;
+        }
+
+        /** The TV's own home screen, until HOME is pressed. */
+        @JavascriptInterface
+        public boolean stockHome() {
+            try {
+                Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+                for (android.content.pm.ResolveInfo r : getPackageManager().queryIntentActivities(home, 0)) {
+                    String p = r.activityInfo.packageName;
+                    if (p.equals(getPackageName()) || p.contains("settings")) continue;
+                    HomeKeyService.allowLauncherUntil = System.currentTimeMillis() + 2 * 3600_000L;
+                    startActivity(new Intent(home).setClassName(p, r.activityInfo.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    return true;
+                }
+            } catch (Exception e) { Log.w(TAG, "stockHome", e); }
+            HomeKeyService.allowLauncherUntil = 0;
+            return false;
+        }
 
         @JavascriptInterface
         public void openSetup() { main.post(() -> startActivity(new Intent(MainActivity.this, SetupActivity.class))); }

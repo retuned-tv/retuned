@@ -92,7 +92,7 @@
 
 /* Status footer bar */
 .home .status { left: 48px; right: 48px; top: auto; bottom: 20px; height: 62px; padding: 0 35px; border: 0; border-radius: 15px; background: #222230; font-size: 26px; color: #fff; }
-.home .st-left .dot { background: #61ff90; box-shadow: 0 0 10px #61ff90; }
+.home .st-left .dot.green { background: #61ff90; box-shadow: 0 0 10px #61ff90; }
 .home .menu.dock .menu-item.collapsed { display: none; }
 .home .card-title { font-size: 28px; -webkit-line-clamp: 2; }
 .home .rail:first-child .card-title { font-size: 40px; -webkit-line-clamp: 3; }
@@ -144,3 +144,19 @@
 .fd-badge.ready { background: var(--accent); }
 .fd-detail { border-color: var(--accent); box-shadow: 0 0 30px rgba(255,35,137,.45); }
 .fd-d-title { font-family: Inter, sans-serif; font-weight: 700; }
+
+/* ---------- Settings: room for every row on one screen ---------- */
+.settings .set-title { margin-bottom: 26px; }
+.settings .set-row { padding: 15px 28px; margin-bottom: 8px; width: 1400px; }
+
+/* ---------- Can't connect ---------- */
+.splash-ok { color: #fff; font-weight: 600; }
+.offline-card .sheet { background: rgba(14, 14, 24, .97); border: 2px solid var(--accent); box-shadow: 0 0 34px rgba(255, 35, 137, .45), 0 40px 120px rgba(0, 0, 0, .7); }
+.offline-card .sheet-title { font: 700 56px/1.05 Inter, sans-serif; text-transform: none; letter-spacing: 0; }
+.offline-card .sheet-sub { font-size: 24px; }
+.offline-card .sheet-lbl { font: 600 31px/1.2 Inter, sans-serif; }
+.offline-card .sheet-isub { font-size: 20px; }
+.offline-card .sheet-item { padding: 14px 22px; }
+.offline-card .sheet-item.focused { background: var(--violet); box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255, 35, 137, .85); }
+.offline-card .sheet-item.focused .sheet-lbl { color: #fff; }
+.offline-card .sheet-item.focused .sheet-isub { color: #e4dcf5; }

@@ -70,6 +70,7 @@ public class HomeKeyService extends AccessibilityService {
         if (e.getAction() == KeyEvent.ACTION_UP && LivePip.showing()) LivePip.closeTop(this);
         if (e.getAction() == KeyEvent.ACTION_UP) DoorbellService.dismissOverlay();
         Log.i(TAG, "HOME key " + (e.getAction() == KeyEvent.ACTION_UP ? "up" : "down"));
+        allowLauncherUntil = 0;   // HOME always ends "Normal home screen"
         if (e.getAction() == KeyEvent.ACTION_UP) open(this, true);
         return true;
     }
@@ -150,6 +151,7 @@ public class HomeKeyService extends AccessibilityService {
             || ("com.google.android.tvlauncher".equals(pkg) && cls.endsWith(".MainActivity"));
     }
 
+    /** Set by "Normal home screen": the TV's own launcher may stay up until HOME is pressed (at most 2 hours). */
     static volatile long allowLauncherUntil = 0;
 
     @Override

@@ -1,7 +1,8 @@
 import { h, Screen, nav } from '../core';
 import { HUB, ROOM, setRoom } from '../api';
-import { launchApp, hasNative, livePipOn, setLivePipOn } from '../bridge';
+import { hasNative, livePipOn, setLivePipOn } from '../bridge';
 import { toast } from '../ui/toast';
+import { canLeave, hasTailscale, openAndroidSettings, openApps, openTailscale, stockHome } from '../ui/offline';
 const ROOMS: Record<string, string> = { living: 'Living room', bedroom: 'Bedroom' };
 interface Item {
     label: string;
@@ -20,8 +21,14 @@ export function settingsScreen(): Screen {
         { label: 'Shell', value: hasNative ? '[re]tuned shell (native bridge on)' : 'Browser (no native bridge)' },
         { label: 'Version', value: '[re]tuned OS web 0.1.0' },
         { label: 'Reload', value: 'Fetch everything again', run: () => location.reload() },
-        { label: 'Android settings', value: 'Open the Google TV settings', run: () => launchApp('com.android.tv.settings', 'Settings') },
+        { label: 'Android settings', value: 'Open the Google TV settings', run: openAndroidSettings },
     ];
+    if (canLeave()) {
+        items.push({ label: 'All apps', value: 'Open, stop or remove any app on this TV', run: openApps });
+        if (hasTailscale())
+            items.push({ label: 'Tailscale', value: 'This TV’s connection to the hub when it’s away from home', run: openTailscale });
+        items.push({ label: 'Normal home screen', value: 'The TV’s own  ·  press Home to come back', run: stockHome });
+    }
     const pipState = livePipOn();
     if (pipState !== null) {
         const pipItem: Item = { label: 'Live TV PiP & cameras', value: '' };

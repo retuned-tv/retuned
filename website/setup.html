@@ -29,7 +29,7 @@ footer{width:min(91%,980px);margin:auto;padding:40px 0;color:#9a9aab;font-size:1
 <body>
 <nav class=top><a href="./"><img alt="[re]tuned." src=wordmark.svg></a><a href="./#features">Features</a><a href="box.html">What's in the box</a><a class=btn href="https://github.com/retuned-tv/retuned">GitHub ↗</a></nav>
 <div class=quick><div>
-<b>Start</b><a href="#need">What you need</a><a href="#hub">1 · Run the hub</a><a href="#app">2 · Install the app</a><a href="#home">3 · Make it HOME</a><a href="#config">4 · Configure</a>
+<b>Start</b><a href="#need">What you need</a><a href="#hub">1 · Run the hub</a><a href="#app">2 · Install the app</a><a href="#home">3 · Make it HOME</a><a href="#config">4 · Configure</a><a href="#offline">If the TV can't connect</a>
 <b>Features</b><a href="#continue">Continue</a><a href="#livetv">Live TV &amp; guide</a><a href="#doorbell">Doorbell</a><a href="#mic">Microphone</a><a href="#smarthome">Smart home</a><a href="#games">Games</a><a href="#find">Find &amp; request</a><a href="#seasonal">Seasonal themes</a><a href="#name">Your box, your name</a>
 <b>Add-ons</b><a href="#addons">Switch on add-ons</a><b>Extra</b><a href="#mentions">Honourable mentions</a><a href="#help">No support desk</a>
 </div></div>
@@ -91,6 +91,21 @@ adb shell am start -n tv.retuned.app/.MainActivity</code></pre>
                  "screensaver": "posters" },
     "bedroom": { "name": "Bedroom", "rows": [ ... ], "screensaver": "clock" } } }</code></pre>
 <p>Row ids: <code>continue</code>, <code>recent</code>, <code>live</code>, <code>cameras</code>, <code>home</code>, <code>apps</code>, <code>radio</code>, <code>music</code>, <code>trending</code>, <code>recs-tv</code>, <code>recs-films</code>. A row with nothing to show hides itself.</p></section>
+
+<section id=offline><h2>If the TV can't connect</h2>
+<p>If the hub is out of reach for a couple of minutes, a <strong>Can't connect</strong> card appears by itself, and closes when the hub is back. Your other apps carry on working. On the start-up screen, press OK to open the same card straight away.</p>
+<p><img src="screens/offline.webp" alt="The Can't connect card: Try again, Change hub address, Open Tailscale, Wi-Fi and network, All apps, Normal home screen" width=768 loading=lazy style="width:100%;max-width:560px;height:auto;border-radius:14px"></p>
+<table><tr><th>Option</th><th>When to use it</th></tr>
+<tr><td>Try again</td><td>Looks for the hub now. It also keeps trying by itself.</td></tr>
+<tr><td>Change hub address</td><td>Your server has a new IP address.</td></tr>
+<tr><td>Open Tailscale</td><td>Only shown if Tailscale is installed. Check it's switched on and signed in, then press HOME.</td></tr>
+<tr><td>Wi-Fi and network</td><td>The TV itself is offline.</td></tr>
+<tr><td>All apps</td><td>Android's full app list: open, stop or remove any app.</td></tr>
+<tr><td>Normal home screen</td><td>The TV's own home screen. Press HOME to come back to [re]tuned.</td></tr></table>
+<p>All apps, Tailscale and Normal home screen are also in the app's <em>Settings</em> at any time.</p>
+<p><strong>TVs that use Tailscale</strong> to reach the hub also repair themselves: the app asks Tailscale to connect, and if that isn't enough it switches it off and on again about two minutes later. It only does this if you've set an away address, or a VPN was on the last time the hub answered. Otherwise it leaves Tailscale alone.</p>
+<p><strong>Still stuck?</strong> First check that the hub is running: open <code>http://192.168.1.10:4600/api/health</code> (your hub's address) on another device. Then read the TV's own log, which survives a restart. It says when the hub went out of reach, whether the internet still worked, and what was tried. It never contains addresses or logins.</p>
+<pre><code>adb shell cat /sdcard/Android/data/tv.retuned.app/files/guard.log</code></pre></section>
 
 <section id=continue><h2>Continue in one press <span class="tag core">core</span></h2>
 <p>Plex's On Deck becomes the first row; OK plays the next episode straight away in the Plex app, Down opens Play / Details. Just arrived, the hero backdrops and the poster screensaver come from the same connection.</p>

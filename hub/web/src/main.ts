@@ -11,7 +11,7 @@ import './applemusic.css';
 import './neon.css';
 import { h, nav, stage, setIdle, idlePause, idleResume } from './core';
 import { podPlayer } from './screens/podplayer';
-import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, HUB, brandName, brandEl } from './api';
+import { api, events, Bootstrap, Guide, perf, reminderOne, ROOM, brandName, brandEl } from './api';
 import { remoteMusicSearch, remoteMusicPlay } from './screens/applemusic';
 import { openCatchup } from './bridge';
 import { fmtTime } from './core';
@@ -24,6 +24,7 @@ import { livePick, livePip, camPick, camPip } from './livepip';
 import { ringPip } from './ui/ringpip';
 import { toggleQuickChannels } from './ui/quickchannels';
 import { toast } from './ui/toast';
+import { connectingScreen } from './ui/offline';
 import { amazonUpdate, amazonInit } from './ui/amazon';
 import { cameraFullscreen } from './screens/player';
 import { playYouTube, playPlex } from './bridge';
@@ -127,11 +128,10 @@ async function boot() {
         b = await api.bootstrap();
     }
     catch {
-        const nat = (window as any).RetunedNative;
-        splash.appendChild(h('div', 'splash-sub', "Can't reach [re]tuned hub" + (HUB ? ' at ' + HUB : '') + ' — retrying…' + (nat?.openSetup ? '  Press OK to change the hub address.' : '')));
-        const t = setTimeout(() => location.reload(), 15000);
-        if (nat?.openSetup)
-            window.addEventListener('keydown', function onKey(e) { if (e.key === 'Enter' || e.keyCode === 23) { window.removeEventListener('keydown', onKey); clearTimeout(t); nat.openSetup(); } });
+        // keep trying without reloading the page, so the options card stays up
+        splash.append(h('div', 'splash-sub', 'Connecting… this can take a couple of minutes'), h('div', 'splash-sub splash-ok', 'OK for options'));
+        nav.push(connectingScreen());
+        setInterval(() => { api.bootstrap().then(() => location.reload()).catch(() => { }); }, 10000);
         return;
     }
     perf.lite = Boolean(b.profile.lite);

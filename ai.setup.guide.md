@@ -145,11 +145,32 @@ Undo everything: on the TV, Settings → Privacy (or Security) → Device admin 
 - Turn `ALLOW_TEST_EVENTS` back to `false`.
 - Tell the person where their settings live (`hub/.env` and `hub/config/` on the server; the hub address and room on the TV under Settings → Hub address) and how to undo (step 5).
 
+## If the TV can't connect
+
+After 2 minutes without the hub the TV shows a **Can't connect** card, which closes by itself when the hub is back. On the start-up screen ("Connecting...") OK opens it straight away. Its options: Try again, Change hub address, Open Tailscale (only if installed), Wi-Fi and network, All apps, Normal home screen (HOME comes back to [re]tuned). The last two, and Tailscale, are also in the app's Settings.
+
+1. Check the hub from another device: `curl http://<server-ip>:4600/api/health`. No answer = fix the server first (`docker ps`, `docker logs retuned-hub`).
+2. Hub fine? Read the TV's log. It survives a restart and holds no addresses or tokens:
+
+```bash
+adb shell cat /sdcard/Android/data/tv.retuned.app/files/guard.log     # older lines: guard.old.log
+```
+
+| Line in guard.log | Meaning |
+|---|---|
+| `hub out of reach: internet ok, names ok, ...` | Only the hub is missing: server off, or its address changed (Change hub address) |
+| `... internet ok, names DOWN, ...` | Name lookups are failing. With `vpn` in the networks list, the VPN has probably hung |
+| `... internet DOWN, ...` | The TV's own network is down (Wi-Fi and network) |
+| `asked Tailscale to connect` / `switching Tailscale off and on (try N)` | Self-repair at work: first after about a minute, then 2 minutes later, then 10, 20, 40 and 60 minutes apart |
+| `hub back via ... after N min, N repairs` | Reconnected |
+
+Self-repair only touches Tailscale if it is installed AND this TV needs it: an away address is set, or a VPN was up the last time the hub answered. If a box away from home never repairs itself, check that its away address is filled in (Settings → Hub address).
+
 ## Troubleshooting
 
 | Symptom | Look at |
 |---|---|
-| TV shows "can't reach the hub" | Box and server on the same network? `curl http://<server-ip>:4600/api/health` from another device; the address in the app's Settings → Hub address is right (press OK on the "can't reach" screen to change it) |
+| TV shows "Can't connect" | See the section above |
 | HOME still opens the stock launcher | `adb shell settings get secure enabled_accessibility_services` contains `tv.retuned.app/.HomeKeyService`; some boxes reset this after updates - with the `WRITE_SECURE_SETTINGS` grant from step 5 the app turns it back on by itself when opened, otherwise run step 5 again |
 | Empty Continue row | `PLEX_TOKEN`, and the Plex user has something On Deck |
 | Live TV won't play / "all tuners busy" | transcoder logs (`docker logs tv-transcoder`), HDHomeRun reachable, tuners free |
